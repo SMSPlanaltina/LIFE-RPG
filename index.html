@@ -6,12 +6,115 @@
   <title>Sala de Conquistas — Life RPG</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
       background-color: #FAF9F6;
       color: #1C1917;
+      transition: background 0.35s ease;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+
+    /* Atmosferas claras sutis por aba (Alabaster & Gold) */
+    body[data-tab="conquistas"] {
+      background:
+        radial-gradient(ellipse 90% 55% at 12% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(251, 191, 36, 0.07) 0%, transparent 60%),
+        #FAF9F6;
+    }
+    body[data-tab="jogos"] {
+      background:
+        radial-gradient(ellipse 85% 55% at 88% 0%, rgba(168, 85, 247, 0.06) 0%, transparent 62%),
+        radial-gradient(ellipse 75% 45% at 10% 12%, rgba(245, 158, 11, 0.07) 0%, transparent 58%),
+        #FAF8F2;
+    }
+    body[data-tab="rank"] {
+      background:
+        radial-gradient(ellipse 90% 58% at 50% 0%, rgba(217, 119, 6, 0.09) 0%, transparent 64%),
+        radial-gradient(ellipse 65% 42% at 92% 18%, rgba(14, 165, 233, 0.06) 0%, transparent 58%),
+        #FAF8F2;
+    }
+    body[data-tab="exercicio"] {
+      background:
+        radial-gradient(ellipse 85% 55% at 15% 0%, rgba(16, 185, 129, 0.06) 0%, transparent 62%),
+        radial-gradient(ellipse 75% 48% at 88% 8%, rgba(14, 165, 233, 0.06) 0%, transparent 60%),
+        #FAF9F6;
+    }
+    body[data-tab="conhecimento"] {
+      background:
+        radial-gradient(ellipse 85% 55% at 18% 0%, rgba(180, 83, 9, 0.07) 0%, transparent 62%),
+        radial-gradient(ellipse 75% 45% at 86% 10%, rgba(99, 102, 241, 0.05) 0%, transparent 58%),
+        #F8F5EC;
+    }
+    body[data-tab="mapa"] {
+      background:
+        radial-gradient(ellipse 88% 55% at 82% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 62%),
+        radial-gradient(ellipse 70% 45% at 14% 12%, rgba(20, 184, 166, 0.06) 0%, transparent 58%),
+        #F8F5EC;
+    }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 10px 30px -12px rgba(180, 83, 9, 0.10);
+    }
+    .tab-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.34;
+      pointer-events: none;
+      transform: scale(1.01);
+    }
+    .tab-hero-fade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(95deg, rgba(255,253,247,0.98) 0%, rgba(255,253,247,0.92) 42%, rgba(255,255,255,0.68) 74%, rgba(255,255,255,0.40) 100%),
+        linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,253,247,0.88) 100%);
+    }
+
+    .lol-player-card {
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+      border-radius: 16px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .lol-player-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -10px rgba(180, 83, 9, 0.14);
+    }
+    .lol-card-splash {
+      position: absolute;
+      inset: 0;
+      left: 28%;
+      background-size: cover;
+      background-position: center 22%;
+      opacity: 0.22;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.95) 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.95) 100%);
+      transition: opacity 0.28s ease, transform 0.45s ease;
+    }
+    .lol-player-card:hover .lol-card-splash {
+      opacity: 0.30;
+      transform: scale(1.03);
     }
 
     .theme-card {
@@ -25,6 +128,10 @@
       transform: translateY(-2px);
       box-shadow: 0 12px 24px -8px rgba(180, 83, 9, 0.10);
       border-color: #FCD34D;
+    }
+
+    .card-unlocked-accent {
+      border-top: 2px solid #F59E0B;
     }
 
     .card-img-header {
@@ -105,10 +212,13 @@
     }
 
     .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel.active {
+      display: block;
+      animation: panelFadeIn 0.28s ease;
+    }
   </style>
 </head>
-<body class="min-h-screen pb-20">
+<body data-tab="conquistas" class="min-h-screen pb-20">
 
   <!-- CABEÇALHO BRANCO & DOURADO -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-amber-200/70 shadow-sm">
@@ -118,7 +228,7 @@
           🏆
         </div>
         <div>
-          <h1 class="text-xl font-bold tracking-tight text-stone-900">Sala de Conquistas</h1>
+          <h1 class="font-display text-xl font-bold tracking-tight text-stone-900">Sala de Conquistas</h1>
           <p class="text-xs text-stone-500">Arquivo Pessoal de Desafios, Recordes & Marcos</p>
         </div>
       </div>
@@ -141,9 +251,6 @@
         </button>
         <button class="tab-btn flex items-center gap-1.5" onclick="switchTab('mapa', this)">
           <span>🗺️</span><span>Mapa</span>
-        </button>
-        <button class="tab-btn flex items-center gap-1.5" onclick="switchTab('circulo', this)">
-          <span>🌟</span><span>Círculo</span>
         </button>
       </nav>
     </div>
@@ -201,29 +308,35 @@
 
     <!-- ================= ABA 3: RANK (LOL TODOS OS TEMPOS + POR ANO) ================= -->
     <section id="tab-rank" class="tab-panel space-y-6">
-      <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSo6qWVOmfeqZ_cPQ8w46kRat-vFeS5pzNt4dimW8IpBw&s=10" class="w-11 h-11 rounded-xl border border-amber-200 object-cover shadow-sm" alt="LoL" />
-            <div>
-              <h2 class="text-lg font-bold text-stone-900">Ranking Oficial — League of Legends</h2>
-              <p id="lol-rank-subtitle" class="text-xs text-stone-500">Avaliação multifacetada (0 a 100 pts) combinando OP.GG + LeagueOfGraphs + Histórico de Temporadas</p>
+      <div class="tab-hero-banner p-6">
+        <div class="tab-hero-bg" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kayle_0.jpg'); background-position: center 16%;"></div>
+        <div class="tab-hero-fade"></div>
+
+        <div class="relative z-10 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSo6qWVOmfeqZ_cPQ8w46kRat-vFeS5pzNt4dimW8IpBw&s=10" class="w-12 h-12 rounded-xl border border-amber-300/90 object-cover shadow-sm bg-white" alt="LoL" />
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-800">✦ Competitivo &amp; Temporadas</span>
+                <h2 class="font-display text-2xl font-bold text-stone-900 leading-tight">Ranking Oficial — League of Legends</h2>
+                <p id="lol-rank-subtitle" class="text-xs text-stone-600 mt-0.5">Avaliação multifacetada (0 a 100 pts) combinando OP.GG + LeagueOfGraphs + Histórico de Temporadas</p>
+              </div>
             </div>
+            <span id="lol-rank-counter" class="px-3.5 py-1.5 rounded-xl bg-white/85 backdrop-blur-sm border border-amber-300/80 text-xs font-bold text-amber-900 shadow-sm whitespace-nowrap">
+              12 Jogadores • Todos os Tempos
+            </span>
           </div>
-          <span id="lol-rank-counter" class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 whitespace-nowrap">
-            12 Jogadores • Todos os Tempos
-          </span>
-        </div>
 
-        <!-- Seletor Todos os Tempos vs Por Ano -->
-        <div class="pt-3 border-t border-stone-100 space-y-2.5">
-          <div class="flex items-center">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">✦ Período</span>
+          <!-- Seletor Todos os Tempos vs Por Ano -->
+          <div class="space-y-2.5 bg-white/80 backdrop-blur-sm rounded-2xl p-3.5 border border-amber-200/70 shadow-sm">
+            <div class="flex items-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">✦ Período</span>
+            </div>
+            <div id="lol-year-selector" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
-          <div id="lol-year-selector" class="flex flex-wrap items-center gap-1.5"></div>
-        </div>
 
-        <div id="lol-pillars-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1"></div>
+          <div id="lol-pillars-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1"></div>
+        </div>
       </div>
 
       <div id="lol-highlights-bar" class="hidden"></div>
@@ -342,6 +455,18 @@
 
     <!-- ================= ABA 6: MAPA INTERATIVO (BRASIL & MUNDO) ================= -->
     <section id="tab-mapa" class="tab-panel space-y-6">
+      <div class="tab-hero-banner px-6 py-5">
+        <div class="tab-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=1400&q=80'); background-position: center 45%;"></div>
+        <div class="tab-hero-fade"></div>
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-800">✦ Cartografia Pessoal</span>
+            <h2 class="font-display text-2xl font-bold text-stone-900 mt-0.5">🗺️ Atlas de Viagens</h2>
+            <p class="text-xs text-stone-600 mt-1">Estados do Brasil e países explorados</p>
+          </div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
           <div class="flex items-center justify-between mb-2">
@@ -421,12 +546,6 @@
       <div id="map-places-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
     </section>
 
-    <!-- ================= ABA 7: CÍRCULO (PESSOAS & REFERÊNCIAS — ALL-TIME) ================= -->
-    <section id="tab-circulo" class="tab-panel space-y-6">
-      <div id="circle-header-banner"></div>
-      <div id="social-circle-container" class="space-y-4"></div>
-    </section>
-
   </main>
 
   <!-- MODAL ÁLBUM DE FOTOS POR LOCAL (MAPA) -->
@@ -479,6 +598,7 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + tabId).classList.add('active');
       btnElement.classList.add('active');
+      document.body.dataset.tab = tabId;
 
       if (tabId === 'mapa') {
         setTimeout(() => {
@@ -496,8 +616,8 @@
       return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50/95 text-amber-800 border border-amber-300 shadow-sm"><span>🎯</span><span>Quero Conseguir</span></span>`;
     }
 
-    // Painel de Progresso Circular Dourado (Donut SVG + Barra Dourada)
-    function renderStatsBanner(containerId, label, items) {
+    // Painel de Progresso Circular Dourado com Hero Fade Editorial
+    function renderStatsBanner(containerId, label, items, theme = null) {
       const total = items.length;
       const done = items.filter(i => String(i.status).toLowerCase() === 'unlocked').length;
       const todo = total - done;
@@ -507,44 +627,52 @@
       const circumference = 2 * Math.PI * radius;
       const dashOffset = circumference * (1 - pctNum / 100);
       const gradId = 'goldGrad-' + containerId;
+      const hasTheme = theme && theme.bgImg;
+      const kicker = (theme && theme.kicker) ? theme.kicker : 'Filtro Ativo';
+      const bgLayer = hasTheme
+        ? `<div class="tab-hero-bg" style="background-image:url('${theme.bgImg}'); background-position:${theme.bgPos || 'center'};"></div><div class="tab-hero-fade"></div>`
+        : '';
 
       document.getElementById(containerId).innerHTML = `
-        <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-6">
-          <div class="flex items-center gap-4">
-            <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
-              <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
-                <defs>
-                  <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#D97706" />
-                    <stop offset="100%" stop-color="#FBBF24" />
-                  </linearGradient>
-                </defs>
-                <circle cx="32" cy="32" r="${radius}" fill="#FFFDF7" stroke="#FEF3C7" stroke-width="6" />
-                <circle cx="32" cy="32" r="${radius}" fill="none" stroke="url(#${gradId})" stroke-width="6"
-                        stroke-linecap="round"
-                        stroke-dasharray="${circumference.toFixed(2)}"
-                        stroke-dashoffset="${dashOffset.toFixed(2)}" />
-              </svg>
-              <span class="absolute text-xs font-extrabold text-amber-900">${pct}%</span>
-            </div>
+        <div class="${hasTheme ? 'tab-hero-banner' : 'bg-white border border-amber-200/80 rounded-2xl shadow-sm'} p-5">
+          ${bgLayer}
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+              <div class="relative w-16 h-16 shrink-0 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm shadow-sm">
+                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                  <defs>
+                    <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#D97706" />
+                      <stop offset="100%" stop-color="#FBBF24" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="32" cy="32" r="${radius}" fill="#FFFDF7" stroke="#FEF3C7" stroke-width="6" />
+                  <circle cx="32" cy="32" r="${radius}" fill="none" stroke="url(#${gradId})" stroke-width="6"
+                          stroke-linecap="round"
+                          stroke-dasharray="${circumference.toFixed(2)}"
+                          stroke-dashoffset="${dashOffset.toFixed(2)}" />
+                </svg>
+                <span class="absolute text-xs font-extrabold text-amber-900">${pct}%</span>
+              </div>
 
-            <div class="space-y-1.5">
-              <span class="inline-block text-[11px] font-bold text-amber-700 uppercase tracking-wider">✦ Filtro Ativo: ${label}</span>
-              <div class="text-lg font-bold text-stone-900 leading-tight">${done} de ${total} Desafios Concluídos</div>
-              <div class="w-56 sm:w-64 h-2 bg-amber-100/80 rounded-full overflow-hidden">
-                <div class="h-full gold-progress-fill rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              <div class="space-y-1.5">
+                <span class="inline-block text-[11px] font-bold text-amber-800 uppercase tracking-wider">✦ ${kicker} • ${label}</span>
+                <div class="font-display text-xl sm:text-2xl font-bold text-stone-900 leading-tight">${done} de ${total} Desafios Concluídos</div>
+                <div class="w-56 sm:w-64 h-2 bg-amber-100/90 rounded-full overflow-hidden">
+                  <div class="h-full gold-progress-fill rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="flex items-center gap-3">
-            <div class="px-4 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 min-w-[115px]">
-              <span class="block text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">✓ Concluídos</span>
-              <div class="text-2xl font-bold text-stone-900 mt-0.5">${done}</div>
-            </div>
-            <div class="px-4 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200 min-w-[130px]">
-              <span class="block text-[11px] font-semibold text-amber-800 uppercase tracking-wider">🎯 Quero Conseguir</span>
-              <div class="text-2xl font-bold text-stone-900 mt-0.5">${todo}</div>
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2.5 rounded-xl bg-white/85 backdrop-blur-sm border border-emerald-200/80 min-w-[115px] shadow-sm">
+                <span class="block text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">✓ Concluídos</span>
+                <div class="text-2xl font-bold text-stone-900 mt-0.5">${done}</div>
+              </div>
+              <div class="px-4 py-2.5 rounded-xl bg-white/85 backdrop-blur-sm border border-amber-200/90 min-w-[130px] shadow-sm">
+                <span class="block text-[11px] font-semibold text-amber-800 uppercase tracking-wider">🎯 Quero Conseguir</span>
+                <div class="text-2xl font-bold text-stone-900 mt-0.5">${todo}</div>
+              </div>
             </div>
           </div>
         </div>
@@ -575,13 +703,14 @@
     // Card Padrão Branco & Dourado
     function buildStandardCard(item, categoryLabel, defaultSuffix = 'da população mundial') {
       const suffix = item.rarityUnit || defaultSuffix;
+      const unlockedAccent = String(item.status).toLowerCase() === 'unlocked' ? 'card-unlocked-accent' : '';
       const imgClass = item.imgContain
-        ? 'w-full h-full object-contain p-2'
-        : 'w-full h-full object-cover';
+        ? 'w-full h-full object-contain p-2 transition duration-300 group-hover:scale-105'
+        : 'w-full h-full object-cover transition duration-300 group-hover:scale-105';
       const headerBg = item.imgBg || (item.imgContain ? 'bg-white' : '');
       const cleanTitle = String(item.title || '').replace(/['"<>]/g, '');
       return `
-        <div class="theme-card flex flex-col justify-between">
+        <div class="theme-card group flex flex-col justify-between ${unlockedAccent}">
           <div>
             <div class="card-img-header ${headerBg}">
               <img src="${item.img}" alt="${cleanTitle}" loading="lazy" class="${imgClass}"
@@ -740,9 +869,15 @@
           kda: '3.28:1 (44% KP)',
           dpmGpm: '891 DPM • 8.3 CS/m • 464 GPM',
           visionChallenges: '0.80 VSPM • 6.50M Maestria • 16.500 Challenges',
-          signature: 'Fizz (431k), Orianna (394k), Ezreal (269k), Ahri (204k)',
+          signature: 'Fizz (431k), Orianna (394k), Ezreal (269k)',
+          splashId: 'Fizz',
+          top3: [
+            { id: 'Fizz', name: 'Fizz', stat: '431k' },
+            { id: 'Orianna', name: 'Orianna', stat: '394k' },
+            { id: 'Ezreal', name: 'Ezreal', stat: '269k' }
+          ],
           summary: 'Líder absoluto em elo (Mestre 282 LP) e maestria (6,5M). Farm de nível semi-pro (8.3 CS/m), 464 GPM, 60% de vitória na rota e 2 Pentakills em 2026.',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Fizz.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Fizz.png',
           s2026: {
             score: 95.5, tier: 'S+',
             elo: 'Mestre 66 LP (SoloQ) • Esmeralda 1 71 LP (Flex)',
@@ -751,7 +886,12 @@
             kda: '3.28:1 (44% KP • 60% Lane WR)',
             dpmGpm: '891 DPM • 8.3 CS/m • 464 GPM',
             visionPool: '0.80 VSPM • 71 campeões • 2 Pentakills',
-            signature: 'Fizz (75j, 53%), Ahri (68j, 51%), Orianna (48j, 54%), Jinx (45j, 64%)',
+            signature: 'Fizz (75j, 53%), Orianna (48j, 54%), Jinx (45j, 64%)',
+            top3: [
+              { id: 'Fizz', name: 'Fizz', stat: '75j • 53%' },
+              { id: 'Orianna', name: 'Orianna', stat: '48j • 54%' },
+              { id: 'Jinx', name: 'Jinx', stat: '45j • 64%' }
+            ],
             summary: 'Maior pico da temporada (Mestre 282 LP), líder em farm (8.3 CS/m), ouro (464 GPM) e fase de rotas (60%), fechando o ano com 2 Pentakills.'
           },
           yearly: {
@@ -776,9 +916,15 @@
           kda: '3.79:1 (49% KP)',
           dpmGpm: '651 DPM • 5.6 CS/m • 416 GPM',
           visionChallenges: '1.60 VSPM (1º) • 5.55M Maestria • 12.515 Challenges',
-          signature: 'Amumu (144k), Darius (114k), Rek\'Sai (109k), Hecarim, Thresh',
+          signature: 'Amumu (144k), Darius (114k), Rek\'Sai (109k)',
+          splashId: 'RekSai',
+          top3: [
+            { id: 'Amumu', name: 'Amumu', stat: '144k' },
+            { id: 'Darius', name: 'Darius', stat: '114k' },
+            { id: 'RekSai', name: 'Rek\'Sai', stat: '109k' }
+          ],
           summary: 'Maior eficiência do grupo: lidera em Winrate (58%), KDA (3.79), KP% (49%) e Visão (1.60 VSPM), fechando 2026 no Diamante 3 (Top 3.18% BR) com consistência desde a S6.',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/RekSai.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/RekSai.png',
           s2026: {
             score: 91.5, tier: 'S',
             elo: 'Diamante 3 45 LP (SoloQ) • Esmeralda 1 34 LP (Flex)',
@@ -787,7 +933,12 @@
             kda: '3.79:1 (49% KP • 6.0 OP Score)',
             dpmGpm: '651 DPM • 5.6 CS/m • 416 GPM',
             visionPool: '1.60 VSPM (1º) • 43 campeões',
-            signature: 'Rek\'Sai (12j, 50%), Hecarim (11j, 64%), Senna (11j, 55%), Thresh (8j, 63%)',
+            signature: 'Hecarim (11j, 64%), Thresh (8j, 63%), Senna (11j, 55%)',
+            top3: [
+              { id: 'Hecarim', name: 'Hecarim', stat: '11j • 64%' },
+              { id: 'Thresh', name: 'Thresh', stat: '8j • 63%' },
+              { id: 'Senna', name: 'Senna', stat: '11j • 55%' }
+            ],
             summary: 'Terminou como #2 em elo (Diamante 3 45 LP) e líder geral de eficiência: melhor Winrate (58%), KDA (3.79), Visão (1.60 VSPM) e KP% (49% emp.).'
           },
           yearly: {
@@ -813,9 +964,15 @@
           kda: '1.80:1 (43% KP)',
           dpmGpm: '787 DPM • 6.5 CS/m • 416 GPM',
           visionChallenges: '1.20 VSPM • 5.21M Maestria • 15.160 Challenges',
-          signature: 'Ahri (652k), Riven (220k), Ezreal (142k), Zed (127k)',
+          signature: 'Ahri (652k), Riven (220k), Ezreal (142k)',
+          splashId: 'Ahri',
+          top3: [
+            { id: 'Ahri', name: 'Ahri', stat: '652k' },
+            { id: 'Riven', name: 'Riven', stat: '220k' },
+            { id: 'Ezreal', name: 'Ezreal', stat: '142k' }
+          ],
           summary: 'Diamante consistente desde 2022, maior variedade de campeões do grupo (92 na S16) e Ahri dominante (63% WR). Fica atrás no topo pelo alto índice de mortes (7.9/jogo).',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Ahri.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ahri.png',
           s2026: {
             score: 86.5, tier: 'A+',
             elo: 'Diamante 4 99 LP (SoloQ) • Platina 3 14 LP (Flex)',
@@ -824,7 +981,12 @@
             kda: '1.80:1 (43% KP • 4.6 OP Score)',
             dpmGpm: '787 DPM • 6.5 CS/m • 416 GPM',
             visionPool: '1.20 VSPM • 92 campeões (1º do grupo)',
-            signature: 'Ahri (52j, 63%), Ezreal (12j, 42%), Ambessa (8j, 75%), LeBlanc (7j, 57%)',
+            signature: 'Ahri (52j, 63%), Ambessa (8j, 75%), LeBlanc (7j, 57%)',
+            top3: [
+              { id: 'Ahri', name: 'Ahri', stat: '52j • 63%' },
+              { id: 'Ambessa', name: 'Ambessa', stat: '8j • 75%' },
+              { id: 'Leblanc', name: 'LeBlanc', stat: '7j • 57%' }
+            ],
             summary: 'Bateu Diamante 3, terminou a 1 LP de voltar (D4 99 LP) e liderou em variedade com 92 campeões. As 7.9 mortes/jogo seguraram a nota.'
           },
           yearly: {
@@ -848,9 +1010,15 @@
           kda: 'Carregador mecânico (8 Pentakills registrados)',
           dpmGpm: '268x DPS Threat (>1800 DPM — GrandMaster)',
           visionChallenges: '9.405 pts Challenges (Lightning Round Top 0.1%)',
-          signature: 'Yasuo (259k), Ezreal (186k), Vayne (170k), Tristana (155k)',
+          signature: 'Yasuo (259k), Ezreal (186k), Vayne (170k)',
+          splashId: 'Yasuo',
+          top3: [
+            { id: 'Yasuo', name: 'Yasuo', stat: '259k' },
+            { id: 'Ezreal', name: 'Ezreal', stat: '186k' },
+            { id: 'Vayne', name: 'Vayne', stat: '170k' }
+          ],
           summary: 'Veterano desde a S6 com múltiplos picos de Diamante 4 (96 LP) na SoloQ e Diamante 2 na Flex. Nos desafios de mecânica e teamfight possui marcas GrandMaster.',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Yasuo.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yasuo.png',
           yearly: {
             '2025': { solo: 'Esmeralda 4 30 LP', flex: '—', score: 5130, wr: 'Último ano ativo', note: 'Terminou no Esmeralda 4 antes de pausar em 2026.' },
             '2024': { solo: 'Diamante 4 96 LP (S2)', flex: 'Diamante 2 23 LP (S3)', score: 6196, wr: 'S2 D4 96 LP • S3 D4 0 LP', note: 'Consolidado 2024: Bateu 96 LP no D4 SoloQ e Diamante 2 na Flex.' },
@@ -871,9 +1039,15 @@
           kda: '2.41:1 (42% KP)',
           dpmGpm: '830 DPM • 5.8 CS/m • 410 GPM',
           visionChallenges: '1.10 VSPM • 5.25M Maestria • 16.580 Challenges (1º)',
-          signature: 'Jayce (649k), Fiddlesticks (486k), Diana (424k), Malphite (391k)',
+          signature: 'Jayce (649k), Fiddlesticks (486k), Diana (424k)',
+          splashId: 'Diana',
+          top3: [
+            { id: 'Jayce', name: 'Jayce', stat: '649k' },
+            { id: 'Fiddlesticks', name: 'Fiddlesticks', stat: '486k' },
+            { id: 'Diana', name: 'Diana', stat: '424k' }
+          ],
           summary: 'Maior salto do grupo em 2026: saiu do Ouro histórico para pico de Esmeralda 1 em 806 jogos, somando 5,25M de maestria e o #1 em Challenges (16.580 pts).',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Diana.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Diana.png',
           s2026: {
             score: 79.5, tier: 'A-',
             elo: 'Esmeralda 4 60 LP (SoloQ) • Platina 1 93 LP (Flex)',
@@ -882,7 +1056,12 @@
             kda: '2.41:1 (42% KP • 5.2 OP Score)',
             dpmGpm: '830 DPM • 5.8 CS/m • 410 GPM',
             visionPool: '1.10 VSPM • 58 campeões (90% Magos)',
-            signature: 'Diana (351j, 55%), Fiddlesticks (148j, 54%), Gragas (121j, 49%), Jayce (29j, 55%)',
+            signature: 'Diana (351j, 55%), Fiddlesticks (148j, 54%), Jayce (29j, 55%)',
+            top3: [
+              { id: 'Diana', name: 'Diana', stat: '351j • 55%' },
+              { id: 'Fiddlesticks', name: 'Fiddlesticks', stat: '148j • 54%' },
+              { id: 'Jayce', name: 'Jayce', stat: '29j • 55%' }
+            ],
             summary: 'Maior evolução e volume do ano (806 jogos / 413h): saltou até Esmeralda 1 carregando de Diana (351j, 55% WR) e Fiddlesticks (148j, 54% WR).'
           },
           yearly: {
@@ -907,9 +1086,15 @@
           kda: 'Top Laner sólido de macro e side lane',
           dpmGpm: 'Domínio de campeões de alta exigência mecânica (GP/Yasuo/Bardo)',
           visionChallenges: 'Master Fighter Legacy (1.7%) & Master Yourself (2.8%)',
-          signature: 'Bardo (275k), Yasuo (157k), Thresh (154k), Gangplank (147k)',
+          signature: 'Bardo (275k), Yasuo (157k), Thresh (154k)',
+          splashId: 'Gangplank',
+          top3: [
+            { id: 'Bard', name: 'Bardo', stat: '275k' },
+            { id: 'Yasuo', name: 'Yasuo', stat: '157k' },
+            { id: 'Thresh', name: 'Thresh', stat: '154k' }
+          ],
           summary: 'Pegou Diamante 3 na Season 9 (quando ainda não existia Esmeralda) e manteve Platina 1 por anos com fundamentos limpos de Top Lane.',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Gangplank.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gangplank.png',
           yearly: {
             '2021': { solo: 'Platina 1 75 LP', flex: '—', score: 4475, wr: 'Último ano antes de aposentar', note: 'Liderou o grupo em 2021 no Platina 1 75 LP.' },
             '2020': { solo: 'Platina 1 76 LP', flex: '—', score: 4476, wr: 'SoloQ', note: 'Liderou o grupo em 2020 no Platina 1 76 LP.' },
@@ -928,9 +1113,15 @@
           kda: '1.83:1 (39% KP)',
           dpmGpm: '822 DPM • 6.1 CS/m • 416 GPM',
           visionChallenges: '0.70 VSPM • 5.07M Maestria • 15.995 Challenges',
-          signature: 'Sett (365k), Volibear (229k), Mordekaiser (213k), Kayn (202k)',
+          signature: 'Sett (365k), Volibear (229k), Mordekaiser (213k)',
+          splashId: 'Sett',
+          top3: [
+            { id: 'Sett', name: 'Sett', stat: '365k' },
+            { id: 'Volibear', name: 'Volibear', stat: '229k' },
+            { id: 'Mordekaiser', name: 'Mordekaiser', stat: '213k' }
+          ],
           summary: 'Grinder pesado (635 jogos / 323h em 2026) com pico Esmeralda 4, 822 DPM e quase 16 mil pontos de Challenges. Brilha de Sett e Mordekaiser no Top.',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Sett.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sett.png',
           s2026: {
             score: 71.0, tier: 'B',
             elo: 'Platina 3 83 LP (SoloQ) • Ouro 2 52 LP (Flex)',
@@ -939,7 +1130,12 @@
             kda: '1.83:1 (39% KP • 4.7 OP Score)',
             dpmGpm: '822 DPM • 6.1 CS/m • 416 GPM',
             visionPool: '0.70 VSPM • 62 campeões',
-            signature: 'Sett (85j, 61%), Volibear (82j, 50%), Mordekaiser (34j, 65%), Ekko (28j, 21%)',
+            signature: 'Sett (85j, 61%), Mordekaiser (34j, 65%), Varus (43j, 53%)',
+            top3: [
+              { id: 'Sett', name: 'Sett', stat: '85j • 61%' },
+              { id: 'Mordekaiser', name: 'Mordekaiser', stat: '34j • 65%' },
+              { id: 'Varus', name: 'Varus', stat: '43j • 53%' }
+            ],
             summary: '2º em horas jogadas (323h), bateu Esmeralda 4 e amassou de Mordekaiser (65% WR) e Sett (61% WR). Menor visão do grupo (0.70) e o Ekko de 21% WR pesaram.'
           },
           yearly: {
@@ -958,9 +1154,15 @@
           kda: '2.98:1 (49% KP • 6.1 OP Score)',
           dpmGpm: '960 DPM (1º) • 6.0 CS/m • 442 GPM',
           visionChallenges: '0.70 VSPM • 3.23M Maestria (173/173) • 10.310 Challenges',
-          signature: 'Yasuo (87k), Vladimir (83k), Miss Fortune (67k), Twitch (66k)',
+          signature: 'Yasuo (87k), Vladimir (83k), Miss Fortune (67k)',
+          splashId: 'Jinx',
+          top3: [
+            { id: 'Yasuo', name: 'Yasuo', stat: '87k' },
+            { id: 'Vladimir', name: 'Vladimir', stat: '83k' },
+            { id: 'MissFortune', name: 'Miss Fortune', stat: '67k' }
+          ],
           summary: 'Coringa em 4 rotas e único do grupo com maestria em todos os 173 campeões. Entrega o maior DPM bruto (960) e o melhor OP Score (6.1) com 2 Pentakills em 81 jogos.',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Jinx.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jinx.png',
           s2026: {
             score: 69.5, tier: 'B',
             elo: 'Sem SoloQ • Platina 3 38 LP (Flex)',
@@ -969,7 +1171,12 @@
             kda: '2.98:1 (49% KP • 6.1 OP Score — 1º)',
             dpmGpm: '960 DPM (1º) • 6.0 CS/m • 442 GPM',
             visionPool: '0.70 VSPM • 46 campeões • 2 Pentakills',
-            signature: 'Ambessa (7j, 57%), Jinx (5j, 80%), Xin Zhao (5j, 60%), Naafiri (4j, 75%)',
+            signature: 'Jinx (5j, 80%), Naafiri (4j, 75%), Ambessa (7j, 57%)',
+            top3: [
+              { id: 'Jinx', name: 'Jinx', stat: '5j • 80%' },
+              { id: 'Naafiri', name: 'Naafiri', stat: '4j • 75%' },
+              { id: 'Ambessa', name: 'Ambessa', stat: '7j • 57%' }
+            ],
             summary: 'Líder em DPM (960), participação de dano (24.4%), OP Score (6.1), abates/jogo (9.5) e 2 Pentakills em só 81 partidas. Só não sobe mais por não jogar SoloQ.'
           },
           yearly: {
@@ -993,9 +1200,15 @@
           kda: '2.05:1 (46% KP)',
           dpmGpm: '657 DPM • 5.2 CS/m • 399 GPM',
           visionChallenges: '1.10 VSPM • 5.08M Maestria • 13.370 Challenges',
-          signature: 'Aphelios (183k), Gragas (165k), Miss Fortune (152k), Draven (116k)',
+          signature: 'Aphelios (183k), Gragas (165k), Miss Fortune (152k)',
+          splashId: 'Aphelios',
+          top3: [
+            { id: 'Aphelios', name: 'Aphelios', stat: '183k' },
+            { id: 'Gragas', name: 'Gragas', stat: '165k' },
+            { id: 'MissFortune', name: 'Miss Fortune', stat: '152k' }
+          ],
           summary: 'Boa visão (1.10 VSPM), 2º em assistências (10.1/jogo) e excelente de Braum/MF na Flex, mas perde consistência na SoloQ pelas mortes altas (7.9/jogo).',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Aphelios.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aphelios.png',
           s2026: {
             score: 61.0, tier: 'C+',
             elo: 'Ouro 3 53 LP (SoloQ) • Platina 4 0 LP (Flex)',
@@ -1004,7 +1217,12 @@
             kda: '2.05:1 (46% KP • 4.8 OP Score)',
             dpmGpm: '657 DPM • 5.2 CS/m • 399 GPM',
             visionPool: '1.10 VSPM • 39 campeões',
-            signature: 'Varus (64j, 47%), Aphelios (12j, 50%), Miss Fortune (10j, 70%), Braum (9j, 78%)',
+            signature: 'Miss Fortune (10j, 70%), Braum (9j, 78%), Jinx (6j, 83%)',
+            top3: [
+              { id: 'MissFortune', name: 'Miss Fortune', stat: '10j • 70%' },
+              { id: 'Braum', name: 'Braum', stat: '9j • 78%' },
+              { id: 'Jinx', name: 'Jinx', stat: '6j • 83%' }
+            ],
             summary: 'Platina 4 na Flex com ótimos números de MF (70%) e Braum (78%), mas 46% WR e 7.9 mortes/jogo na SoloQ seguraram a campanha.'
           },
           yearly: {
@@ -1023,9 +1241,15 @@
           kda: 'Jogador versátil em múltiplas funções',
           dpmGpm: '43x DPS Threat no ARAM (Master)',
           visionChallenges: '8.220 pts Challenges (Especialista nas 4 Classes: ADC, Mago, Supp e Assassino)',
-          signature: 'Caitlyn (152k), Lux (128k), Ahri (122k), Diana (118k)',
+          signature: 'Caitlyn (152k), Lux (128k), Ahri (122k)',
+          splashId: 'Caitlyn',
+          top3: [
+            { id: 'Caitlyn', name: 'Caitlyn', stat: '152k' },
+            { id: 'Lux', name: 'Lux', stat: '128k' },
+            { id: 'Ahri', name: 'Ahri', stat: '122k' }
+          ],
           summary: 'O mais esforçado do pelotão final: conquistou Esmeralda 3 na SoloQ e desbloqueou os títulos de Especialista nas 4 classes do jogo.',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Caitlyn.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Caitlyn.png',
           yearly: {
             '2024': { solo: 'Esmeralda 3 11 LP (S1)', flex: 'Platina 1 6 LP (S1)', score: 5211, wr: 'S1 E3 • S2 Flex P3', note: 'Consolidado 2024: Seu melhor pico histórico (Esmeralda 3 SoloQ / Platina 1 Flex).' },
             '2023': { solo: 'Esmeralda 4 1 LP (S2)', flex: 'Esmeralda 4 67 LP (S2)', score: 5101, wr: 'S2 Esmeralda 4', note: 'Pegou Esmeralda 4 em ambas as filas.' },
@@ -1044,9 +1268,15 @@
           kda: '1.88:1 (Baixo impacto fora do meta de tanques)',
           dpmGpm: '6.4 CS/m (Foco em absorver pressão de Mundo/Tahm Kench)',
           visionChallenges: '9.720 pts Challenges (Top Diff 0.3% / Overwhelming Presence 1.8%)',
-          signature: 'Pantheon (104k), Tahm Kench (97k), Malphite (92k), Dr. Mundo',
+          signature: 'Pantheon (104k), Tahm Kench (97k), Malphite (92k)',
+          splashId: 'TahmKench',
+          top3: [
+            { id: 'Pantheon', name: 'Pantheon', stat: '104k' },
+            { id: 'TahmKench', name: 'Tahm Kench', stat: '97k' },
+            { id: 'Malphite', name: 'Malphite', stat: '92k' }
+          ],
           summary: 'Vence o desempate técnico contra o Marcelo pelo pico de elo em 2024 (D3/E4) e pelos 9.720 pontos de desafios, embora dependesse do time carregando enquanto jogava de tanque.',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/TahmKench.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/TahmKench.png',
           yearly: {
             '2025': { solo: 'Esmeralda 4 60 LP', flex: '—', score: 5160, wr: '25% (12 jogos)', note: 'Jogou pouco (3W 9L) de tanque no Esmeralda 4.' },
             '2024': { solo: 'Diamante 3 17 LP (S2)', flex: 'Diamante 4 0 LP (S1)', score: 6217, wr: 'S1 E3 • S2 D3 • S3 D4', note: 'Consolidado 2024: Pico máximo da carreira no Diamante 3.' },
@@ -1065,9 +1295,15 @@
           kda: '1.80:1 (37% KP)',
           dpmGpm: '718 DPM • 5.9 CS/m • 419 GPM',
           visionChallenges: '6.780 pts Challenges (Arena Champion 2.1% / Mythic Epic Steal)',
-          signature: 'Thresh (183k), Ezreal (116k), Blitzcrank (100k), Kayn (95k)',
+          signature: 'Thresh (183k), Ezreal (116k), Blitzcrank (100k)',
+          splashId: 'Thresh',
+          top3: [
+            { id: 'Thresh', name: 'Thresh', stat: '183k' },
+            { id: 'Ezreal', name: 'Ezreal', stat: '116k' },
+            { id: 'Blitzcrank', name: 'Blitzcrank', stat: '100k' }
+          ],
           summary: 'Mandou bem nos desafios de Arena (Arena Champion 2.1%) e de Thresh, mas no ranqueado possui o menor pico histórico (Ouro 3 na S9) e apenas 5 jogos em 2026.',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Thresh.png',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Thresh.png',
           s2026: {
             score: 38.0, tier: 'D',
             elo: 'Sem SoloQ • Prata 2 60 LP (Flex)',
@@ -1076,7 +1312,12 @@
             kda: '1.80:1 (37% KP • 4.1 OP Score)',
             dpmGpm: '718 DPM • 5.9 CS/m • 419 GPM',
             visionPool: '1.30 VSPM • 4 campeões',
-            signature: 'Veigar (2j), Kayn (1j, 100%), Xayah (1j), Miss Fortune (1j)',
+            signature: 'Kayn (1j, 100%), Veigar (2j, 0%), Miss Fortune (1j, 0%)',
+            top3: [
+              { id: 'Kayn', name: 'Kayn', stat: '1j • 100%' },
+              { id: 'Veigar', name: 'Veigar', stat: '2j • 0%' },
+              { id: 'MissFortune', name: 'Miss Fortune', stat: '1j • 0%' }
+            ],
             summary: 'Apenas 5 jogos de Flex na temporada (1V 4D, Prata 2), sem fila Solo/Duo.'
           },
           yearly: {
@@ -1225,106 +1466,6 @@
             { url: 'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=1000&q=85', caption: 'Brasil — País Natal (capa padrão)' }
           ]
         }
-      ],
-
-      // --- ABA 7: CÍRCULO (ALL-TIME — CALIBRADO PELO DIÁRIO) ---
-      socialCircle: [
-        {
-          name: 'Ducha', relation: 'Amigo', role: 'Engenharia Civil • Intercâmbio Unicamp',
-          tier: 'A+', score: 80.0, virada: '+2', initials: 'DU', avatar: '',
-          pillars: { contrib: 16, skills: 12, intellect: 16.5, wealth: 13.5, aesthetics: 10.5, family: 9.5 },
-          summary: 'Engenheiro Civil com intercâmbio na Unicamp. Honrou a boa estrutura familiar com formação de ponta e forte carisma.'
-        },
-        {
-          name: 'Lurdes', relation: 'Amigo', role: 'Alta Performance • Patrimônio & Estratégia',
-          tier: 'A', score: 76.5, virada: '+3', initials: 'LU', avatar: '',
-          pillars: { contrib: 14.5, skills: 11, intellect: 15.5, wealth: 14, aesthetics: 8.5, family: 10 },
-          summary: 'Intelecto afiado, excelente condição financeira e foco fora da curva. Em evolução constante nas habilidades sociais.'
-        },
-        {
-          name: 'Luiz Henrique', relation: 'Amigo (SP)', role: 'Engenharia de Produção • Mackenzie',
-          tier: 'A', score: 76.0, virada: '+1.5', initials: 'LH', avatar: '',
-          pillars: { contrib: 14.5, skills: 12.5, intellect: 15, wealth: 13.5, aesthetics: 9.5, family: 9.5 },
-          summary: 'Engenheiro de Produção formado no Mackenzie. Sólida base acadêmica, boa estrutura patrimonial e parceria de longa data.'
-        },
-        {
-          name: 'Pedro (Você)', relation: 'Você', role: 'Farmacêutico UnB • Residente em Saúde',
-          tier: 'A', score: 75.5, virada: '+2', initials: 'PE', avatar: '',
-          pillars: { contrib: 15.5, skills: 12.5, intellect: 15.5, wealth: 9.5, aesthetics: 10.5, family: 10 },
-          summary: 'Farmacêutico (UnB) e Residente em Saúde com impacto real (Power BI SINASC e UBS no Maps/Waze), casamento sólido e rotina de saúde/estética disciplinada.'
-        },
-        {
-          name: 'Eurico', relation: 'Amigo', role: 'Viagens • Repertório de Mundo',
-          tier: 'A', score: 74.5, virada: '+2.5', initials: 'EU', avatar: '',
-          pillars: { contrib: 13.5, skills: 13, intellect: 14.5, wealth: 11.5, aesthetics: 9.5, family: 10 },
-          summary: 'Em ótima fase de vida, colecionando viagens, repertório cultural e evolução nítida nas habilidades sociais.'
-        },
-        {
-          name: 'Mikaely', relation: 'Esposa', role: 'Parceria de Vida • Estudos & Rotina',
-          tier: 'A', score: 74.0, virada: '+2', initials: 'MI', avatar: '',
-          pillars: { contrib: 13.5, skills: 13, intellect: 14, wealth: 9.5, aesthetics: 11, family: 11 },
-          summary: 'Companheira desde o IFG e esposa (2026). Disciplina competitiva nos estudos para concursos, cuidado diário com a casa e base familiar forte.'
-        },
-        {
-          name: 'Gabriel Felizardo', relation: 'Primo', role: 'Vida Internacional • Europa',
-          tier: 'A-', score: 73.5, virada: '+3', initials: 'GF', avatar: '',
-          pillars: { contrib: 13, skills: 13, intellect: 14, wealth: 11.5, aesthetics: 9.5, family: 9.5 },
-          summary: 'Primo criado junto em SP que construiu vida independente na Europa. Autonomia internacional e atenção constante à saúde.'
-        },
-        {
-          name: 'João Guilherme Bouzan', relation: 'Amigo (SP)', role: 'Logística • Viagens Internacionais',
-          tier: 'A-', score: 73.0, virada: '+2', initials: 'JG', avatar: '',
-          pillars: { contrib: 13, skills: 12, intellect: 13.5, wealth: 13.5, aesthetics: 9.5, family: 9.5 },
-          summary: 'Atuação em logística, boa estrutura patrimonial e repertório internacional recente (viagem ao Japão).'
-        },
-        {
-          name: 'Luan', relation: 'Amigo (Faculdade)', role: 'Farmacêutico • Residente Fiocruz',
-          tier: 'A-', score: 72.5, virada: '+2', initials: 'LN', avatar: '',
-          pillars: { contrib: 16, skills: 11.5, intellect: 15, wealth: 9.5, aesthetics: 9, family: 9.5 },
-          summary: 'Residente na Fiocruz com atuação forte em saúde pública, congressos e carreira acadêmica estruturada.'
-        },
-        {
-          name: 'Tia Socorro', relation: 'Tia & Madrinha', role: 'Advogada • Apoio Familiar',
-          tier: 'A-', score: 72.0, virada: '+3', initials: 'SO', avatar: '',
-          pillars: { contrib: 14, skills: 11.5, intellect: 13.5, wealth: 12.5, aesthetics: 8.5, family: 9 },
-          summary: 'Advogada e madrinha. Construiu patrimônio próprio e oferece apoio material concreto à família.'
-        },
-        {
-          name: 'Claudio', relation: 'Pai', role: 'Superação Material • Empreendimento',
-          tier: 'B+', score: 71.5, virada: '+4.5', initials: 'CL', avatar: '',
-          pillars: { contrib: 12.5, skills: 13.5, intellect: 12, wealth: 14, aesthetics: 8.5, family: 6.5 },
-          summary: 'Origem simples em Pernambuco até alcançar excelente patamar financeiro. Forte trajetória de virada material.'
-        },
-        {
-          name: 'Felipe (GYNPSI)', relation: 'Amigo', role: 'Convivência Próxima • Versatilidade',
-          tier: 'B+', score: 69.5, virada: '+2', initials: 'FE', avatar: '',
-          pillars: { contrib: 12.5, skills: 12.5, intellect: 13.5, wealth: 10.5, aesthetics: 8, family: 10.5 },
-          summary: 'Amigo próximo de longa data. Inteligente, versátil e presença fiel nos encontros e jogos do grupo.'
-        },
-        {
-          name: 'Sandra', relation: 'Mãe', role: 'Base Familiar • Incentivo aos Estudos',
-          tier: 'B+', score: 68.5, virada: '+5', initials: 'SA', avatar: '',
-          pillars: { contrib: 12.5, skills: 12.5, intellect: 11.5, wealth: 9.5, aesthetics: 8.5, family: 9 },
-          summary: 'Origem muito humilde no interior do Ceará. Presença materna firme que sempre incentivou os estudos desde a infância.'
-        },
-        {
-          name: 'Matheus Sevilha', relation: 'Colega de Residência', role: 'Farmacêutico • Microbiologia & Prática',
-          tier: 'B', score: 67.5, virada: '+2', initials: 'MS', avatar: '',
-          pillars: { contrib: 13.5, skills: 12.5, intellect: 13.5, wealth: 8.5, aesthetics: 8, family: 9.5 },
-          summary: 'Parceiro diário na residência, perfil técnico forte em laboratório/microbiologia e disposição prática no dia a dia.'
-        },
-        {
-          name: 'Kaic', relation: 'Amigo', role: 'Vivência Prática • Resiliência',
-          tier: 'B', score: 67.0, virada: '+2', initials: 'KA', avatar: '',
-          pillars: { contrib: 12, skills: 13.5, intellect: 12.5, wealth: 9.5, aesthetics: 8.5, family: 9 },
-          summary: 'Amigo presente e trabalhador, com vivência prática variada e olhar atento para comunicação e tecnologia.'
-        },
-        {
-          name: 'Luiz Gustavo', relation: 'Amigo', role: 'Parceria & Convivência',
-          tier: 'B', score: 66.0, virada: '+2.5', initials: 'LG', avatar: '',
-          pillars: { contrib: 12, skills: 12, intellect: 12, wealth: 9.5, aesthetics: 8, family: 10 },
-          summary: 'Amigo próximo de longa data, leal ao grupo e de trajetória batalhadora.'
-        }
       ]
     };
 
@@ -1410,7 +1551,11 @@
 
       const categoryPool = appData.lifeAchievements.filter(i => selectedLifeCat === 'all' || i.category === selectedLifeCat);
       const catObj = appData.lifeCategories.find(c => c.id === selectedLifeCat);
-      renderStatsBanner('life-stats-banner', catObj ? catObj.name : 'Todas', categoryPool);
+      renderStatsBanner('life-stats-banner', catObj ? catObj.name : 'Todas', categoryPool, {
+        kicker: 'Galeria de Marcos',
+        bgImg: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=80',
+        bgPos: 'center 35%'
+      });
 
       let list = categoryPool.filter(i => statusFilter === 'all' || String(i.status).toLowerCase() === statusFilter);
       list.sort((a, b) => {
@@ -1450,7 +1595,11 @@
 
       const gamePool = appData.gameAchievements.filter(i => selectedGameFilter === 'all' || i.game === selectedGameFilter);
       const gameObj = appData.gameCatalog.find(g => g.id === selectedGameFilter);
-      renderStatsBanner('games-stats-banner', gameObj ? gameObj.name : 'Todos', gamePool);
+      renderStatsBanner('games-stats-banner', gameObj ? gameObj.name : 'Todos', gamePool, {
+        kicker: 'Troféus & Desafios',
+        bgImg: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg',
+        bgPos: 'center 18%'
+      });
 
       let list = gamePool.filter(i => statusFilter === 'all' || String(i.status).toLowerCase() === statusFilter);
       list.sort((a, b) => {
@@ -1501,62 +1650,95 @@
       return `<div class="px-3.5 py-2 rounded-xl bg-white text-stone-700 border border-stone-200 font-bold text-sm whitespace-nowrap">#${pos}</div>`;
     }
 
+    const DDRAGON_VER = '16.24.1';
+
+    function renderTop3ChampsHtml(champs) {
+      if (!Array.isArray(champs) || !champs.length) return '';
+      const chips = champs.slice(0, 3).map(c => `
+        <span class="inline-flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full bg-white/90 border border-stone-200/90 text-[11px] font-medium text-stone-700 shadow-sm whitespace-nowrap">
+          <img src="https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VER}/img/champion/${c.id}.png"
+               alt="${c.name}" loading="lazy"
+               class="w-4 h-4 rounded-full object-cover border border-amber-200/80 shrink-0"
+               onerror="this.style.display='none'" />
+          <span class="font-semibold text-stone-800">${c.name}</span>
+          <span class="text-stone-400">${c.stat}</span>
+        </span>
+      `).join('');
+      return `<div class="flex flex-wrap items-center gap-1.5 mt-2">${chips}</div>`;
+    }
+
+    function getLolPodiumAccent(pos) {
+      if (pos === 1) return 'linear-gradient(90deg, #D97706 0%, #FBBF24 55%, #FDE68A 100%)';
+      if (pos === 2) return 'linear-gradient(90deg, #78716C 0%, #D6D3D1 65%, #F5F5F4 100%)';
+      if (pos === 3) return 'linear-gradient(90deg, #C2410C 0%, #FB923C 60%, #FED7AA 100%)';
+      return '';
+    }
+
     function buildFullLolCard(p, posOverride = null) {
       const pos = posOverride !== null ? posOverride : p.rank;
       const borderHighlight = pos === 1
-        ? 'border-amber-300 bg-gradient-to-br from-white to-amber-50/40'
+        ? 'border-amber-300'
         : pos <= 3
-          ? 'border-amber-200/70 bg-white'
-          : 'border-stone-200 bg-white';
+          ? 'border-amber-200/80'
+          : 'border-stone-200';
+      const podiumAccent = getLolPodiumAccent(pos);
+      const splashStyle = p.splashId
+        ? `style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${p.splashId}_0.jpg');"`
+        : '';
       return `
-        <div class="border ${borderHighlight} rounded-2xl p-5 shadow-sm transition hover:shadow-md">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-stone-100">
-            <div class="flex items-center gap-4 min-w-0">
-              ${getRankMedalBadge(pos)}
-              <img src="${p.avatar}" class="w-14 h-14 rounded-2xl object-cover border border-amber-200 bg-stone-100 shrink-0" alt="${p.name}" />
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-lg font-bold text-stone-900">${p.name}</h3>
-                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200">${p.riotId}</span>
-                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Tier ${p.tier}</span>
+        <div class="lol-player-card border ${borderHighlight} shadow-sm">
+          ${p.splashId ? `<div class="lol-card-splash" ${splashStyle}></div>` : ''}
+          ${podiumAccent ? `<div class="h-1 w-full relative z-10" style="background:${podiumAccent};"></div>` : ''}
+          <div class="relative z-10 p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-stone-200/60">
+              <div class="flex items-center gap-4 min-w-0">
+                ${getRankMedalBadge(pos)}
+                <img src="${p.avatar}" class="w-14 h-14 rounded-2xl object-cover border border-amber-200 bg-white shadow-sm shrink-0" alt="${p.name}" />
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-lg font-bold text-stone-900">${p.name}</h3>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/90 text-stone-700 border border-stone-200">${p.riotId}</span>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50/95 text-amber-800 border border-amber-200">Tier ${p.tier}</span>
+                  </div>
+                  <p class="text-xs text-stone-500 mt-0.5">${p.role}</p>
+                  ${renderTop3ChampsHtml(p.top3)}
                 </div>
-                <p class="text-xs text-stone-500 mt-1">${p.role} • ${p.signature}</p>
+              </div>
+
+              <div class="flex items-center gap-3 self-start lg:self-center shrink-0">
+                <div class="text-right bg-white/90 backdrop-blur-sm border border-amber-200/90 px-4 py-2 rounded-xl shadow-sm whitespace-nowrap">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800">Nota</span>
+                  <span class="inline-flex items-baseline gap-1 whitespace-nowrap">
+                    <span class="text-2xl font-bold text-stone-900">${Number(p.score).toFixed(1)}</span>
+                    <span class="text-xs font-normal text-stone-400">/ 100</span>
+                  </span>
+                </div>
               </div>
             </div>
 
-            <div class="flex items-center gap-3 self-start lg:self-center shrink-0">
-              <div class="text-right bg-amber-50/60 border border-amber-200/70 px-4 py-2 rounded-xl whitespace-nowrap">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800">Nota</span>
-                <span class="inline-flex items-baseline gap-1 whitespace-nowrap">
-                  <span class="text-2xl font-bold text-stone-900">${Number(p.score).toFixed(1)}</span>
-                  <span class="text-xs font-normal text-stone-400">/ 100</span>
-                </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 text-xs">
+              <div class="bg-white/85 backdrop-blur-[2px] rounded-xl p-3 border border-stone-200/80">
+                <span class="text-[11px] font-semibold text-amber-800 uppercase">Elo & Pico</span>
+                <div class="font-bold text-stone-900 mt-1">${p.currentElo}</div>
+                <div class="text-stone-500 mt-0.5">Pico: ${p.peakElo}</div>
+              </div>
+              <div class="bg-white/85 backdrop-blur-[2px] rounded-xl p-3 border border-stone-200/80">
+                <span class="text-[11px] font-semibold text-amber-800 uppercase">WR, KDA & KP%</span>
+                <div class="font-bold text-stone-900 mt-1">${p.winrate}</div>
+                <div class="text-stone-500 mt-0.5">KDA: ${p.kda}</div>
+              </div>
+              <div class="bg-white/85 backdrop-blur-[2px] rounded-xl p-3 border border-stone-200/80">
+                <span class="text-[11px] font-semibold text-amber-800 uppercase">Dano & Farm</span>
+                <div class="font-bold text-stone-900 mt-1">${p.dpmGpm}</div>
+              </div>
+              <div class="bg-white/85 backdrop-blur-[2px] rounded-xl p-3 border border-stone-200/80">
+                <span class="text-[11px] font-semibold text-amber-800 uppercase">Visão & Challenges</span>
+                <div class="font-bold text-stone-900 mt-1">${p.visionChallenges}</div>
               </div>
             </div>
-          </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 text-xs">
-            <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Elo & Pico</span>
-              <div class="font-bold text-stone-900 mt-1">${p.currentElo}</div>
-              <div class="text-stone-500 mt-0.5">Pico: ${p.peakElo}</div>
-            </div>
-            <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">WR, KDA & KP%</span>
-              <div class="font-bold text-stone-900 mt-1">${p.winrate}</div>
-              <div class="text-stone-500 mt-0.5">KDA: ${p.kda}</div>
-            </div>
-            <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Dano & Farm</span>
-              <div class="font-bold text-stone-900 mt-1">${p.dpmGpm}</div>
-            </div>
-            <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Visão & Challenges</span>
-              <div class="font-bold text-stone-900 mt-1">${p.visionChallenges}</div>
-            </div>
+            <p class="text-xs text-stone-600 mt-3 pt-3 border-t border-stone-200/60 leading-relaxed">${p.summary}</p>
           </div>
-
-          <p class="text-xs text-stone-600 mt-3 pt-3 border-t border-stone-100 leading-relaxed">${p.summary}</p>
         </div>
       `;
     }
@@ -1579,7 +1761,7 @@
             { title: '5. Maestria & Challenges', pts: '10 pts' }
           ];
       pillarsGrid.innerHTML = pillars.map(pl => `
-        <div class="bg-amber-50/50 rounded-xl px-3 py-2 border border-amber-200/70 flex items-center justify-between gap-2 text-xs">
+        <div class="bg-white/85 backdrop-blur-sm rounded-xl px-3 py-2 border border-amber-200/80 flex items-center justify-between gap-2 text-xs shadow-sm">
           <strong class="text-stone-800">${pl.title}</strong>
           <span class="font-bold text-amber-800 whitespace-nowrap">${pl.pts}</span>
         </div>
@@ -1618,59 +1800,68 @@
     function buildS2026FullCard(p, pos) {
       const s = p.s2026;
       const borderHighlight = pos === 1
-        ? 'border-amber-300 bg-gradient-to-br from-white to-amber-50/40'
+        ? 'border-amber-300'
         : pos <= 3
-          ? 'border-amber-200/70 bg-white'
-          : 'border-stone-200 bg-white';
+          ? 'border-amber-200/80'
+          : 'border-stone-200';
+      const podiumAccent = getLolPodiumAccent(pos);
+      const splashStyle = p.splashId
+        ? `style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${p.splashId}_0.jpg');"`
+        : '';
       return `
-        <div class="border ${borderHighlight} rounded-2xl p-5 shadow-sm transition hover:shadow-md">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-stone-100">
-            <div class="flex items-center gap-4 min-w-0">
-              ${getRankMedalBadge(pos)}
-              <img src="${p.avatar}" class="w-14 h-14 rounded-2xl object-cover border border-amber-200 bg-stone-100 shrink-0" alt="${p.name}" />
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-lg font-bold text-stone-900">${p.name}</h3>
-                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200">${p.riotId}</span>
-                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Tier ${s.tier}</span>
+        <div class="lol-player-card border ${borderHighlight} shadow-sm">
+          ${p.splashId ? `<div class="lol-card-splash" ${splashStyle}></div>` : ''}
+          ${podiumAccent ? `<div class="h-1 w-full relative z-10" style="background:${podiumAccent};"></div>` : ''}
+          <div class="relative z-10 p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-stone-200/60">
+              <div class="flex items-center gap-4 min-w-0">
+                ${getRankMedalBadge(pos)}
+                <img src="${p.avatar}" class="w-14 h-14 rounded-2xl object-cover border border-amber-200 bg-white shadow-sm shrink-0" alt="${p.name}" />
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-lg font-bold text-stone-900">${p.name}</h3>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/90 text-stone-700 border border-stone-200">${p.riotId}</span>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50/95 text-amber-800 border border-amber-200">Tier ${s.tier}</span>
+                  </div>
+                  <p class="text-xs text-stone-500 mt-0.5">${p.role}</p>
+                  ${renderTop3ChampsHtml(s.top3)}
                 </div>
-                <p class="text-xs text-stone-500 mt-1">${p.role} • ${s.signature}</p>
+              </div>
+
+              <div class="flex items-center gap-3 self-start lg:self-center shrink-0">
+                <div class="text-right bg-white/90 backdrop-blur-sm border border-amber-200/90 px-4 py-2 rounded-xl shadow-sm whitespace-nowrap">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800">Nota</span>
+                  <span class="inline-flex items-baseline gap-1 whitespace-nowrap">
+                    <span class="text-2xl font-bold text-stone-900">${s.score.toFixed(1)}</span>
+                    <span class="text-xs font-normal text-stone-400">/ 100</span>
+                  </span>
+                </div>
               </div>
             </div>
 
-            <div class="flex items-center gap-3 self-start lg:self-center shrink-0">
-              <div class="text-right bg-amber-50/60 border border-amber-200/70 px-4 py-2 rounded-xl whitespace-nowrap">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800">Nota</span>
-                <span class="inline-flex items-baseline gap-1 whitespace-nowrap">
-                  <span class="text-2xl font-bold text-stone-900">${s.score.toFixed(1)}</span>
-                  <span class="text-xs font-normal text-stone-400">/ 100</span>
-                </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 text-xs">
+              <div class="bg-white/85 backdrop-blur-[2px] rounded-xl p-3 border border-stone-200/80">
+                <span class="text-[11px] font-semibold text-amber-800 uppercase">Elo & Pico</span>
+                <div class="font-bold text-stone-900 mt-1">${s.elo}</div>
+                <div class="text-stone-500 mt-0.5">Pico: ${s.peak}</div>
+              </div>
+              <div class="bg-white/85 backdrop-blur-[2px] rounded-xl p-3 border border-stone-200/80">
+                <span class="text-[11px] font-semibold text-amber-800 uppercase">WR, KDA & KP%</span>
+                <div class="font-bold text-stone-900 mt-1">${s.winrate}</div>
+                <div class="text-stone-500 mt-0.5">KDA: ${s.kda}</div>
+              </div>
+              <div class="bg-white/85 backdrop-blur-[2px] rounded-xl p-3 border border-stone-200/80">
+                <span class="text-[11px] font-semibold text-amber-800 uppercase">Dano & Farm</span>
+                <div class="font-bold text-stone-900 mt-1">${s.dpmGpm}</div>
+              </div>
+              <div class="bg-white/85 backdrop-blur-[2px] rounded-xl p-3 border border-stone-200/80">
+                <span class="text-[11px] font-semibold text-amber-800 uppercase">Visão & Pool</span>
+                <div class="font-bold text-stone-900 mt-1">${s.visionPool}</div>
               </div>
             </div>
-          </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 text-xs">
-            <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Elo & Pico</span>
-              <div class="font-bold text-stone-900 mt-1">${s.elo}</div>
-              <div class="text-stone-500 mt-0.5">Pico: ${s.peak}</div>
-            </div>
-            <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">WR, KDA & KP%</span>
-              <div class="font-bold text-stone-900 mt-1">${s.winrate}</div>
-              <div class="text-stone-500 mt-0.5">KDA: ${s.kda}</div>
-            </div>
-            <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Dano & Farm</span>
-              <div class="font-bold text-stone-900 mt-1">${s.dpmGpm}</div>
-            </div>
-            <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Visão & Pool</span>
-              <div class="font-bold text-stone-900 mt-1">${s.visionPool}</div>
-            </div>
+            <p class="text-xs text-stone-600 mt-3 pt-3 border-t border-stone-200/60 leading-relaxed">${s.summary}</p>
           </div>
-
-          <p class="text-xs text-stone-600 mt-3 pt-3 border-t border-stone-100 leading-relaxed">${s.summary}</p>
         </div>
       `;
     }
@@ -1738,37 +1929,47 @@
           return buildS2026FullCard(p, pos);
         }
         const borderHighlight = pos === 1
-          ? 'border-amber-300 bg-gradient-to-br from-white to-amber-50/40'
-          : 'border-stone-200 bg-white';
+          ? 'border-amber-300'
+          : pos <= 3
+            ? 'border-amber-200/80'
+            : 'border-stone-200';
+        const podiumAccent = getLolPodiumAccent(pos);
+        const splashStyle = p.splashId
+          ? `style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${p.splashId}_0.jpg');"`
+          : '';
         return `
-          <div class="border ${borderHighlight} rounded-2xl p-5 shadow-sm transition hover:shadow-md">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-stone-100">
-              <div class="flex items-center gap-4">
-                ${getRankMedalBadge(pos)}
-                <img src="${p.avatar}" class="w-12 h-12 rounded-2xl object-cover border border-amber-200 bg-stone-100" alt="${p.name}" />
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="text-base font-bold text-stone-900">${p.name}</h3>
-                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200">${p.riotId}</span>
+          <div class="lol-player-card border ${borderHighlight} shadow-sm">
+            ${p.splashId ? `<div class="lol-card-splash" ${splashStyle}></div>` : ''}
+            ${podiumAccent ? `<div class="h-1 w-full relative z-10" style="background:${podiumAccent};"></div>` : ''}
+            <div class="relative z-10 p-5">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-stone-200/60">
+                <div class="flex items-center gap-4">
+                  ${getRankMedalBadge(pos)}
+                  <img src="${p.avatar}" class="w-12 h-12 rounded-2xl object-cover border border-amber-200 bg-white shadow-sm" alt="${p.name}" />
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-base font-bold text-stone-900">${p.name}</h3>
+                      <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/90 text-stone-700 border border-stone-200">${p.riotId}</span>
+                    </div>
+                    <p class="text-xs text-stone-500 mt-0.5">${y.wr}</p>
                   </div>
-                  <p class="text-xs text-stone-500 mt-0.5">${y.wr}</p>
                 </div>
-              </div>
 
-              <div class="flex flex-wrap items-center gap-2">
-                <div class="px-3.5 py-2 rounded-xl bg-amber-50/80 border border-amber-200 text-xs">
-                  <span class="block text-[10px] font-bold uppercase text-amber-700">Solo/Duo (${selectedLolYear})</span>
-                  <strong class="text-stone-900">${y.solo}</strong>
-                </div>
-                <div class="px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs">
-                  <span class="block text-[10px] font-bold uppercase text-stone-500">Flex (${selectedLolYear})</span>
-                  <strong class="text-stone-800">${y.flex}</strong>
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="px-3.5 py-2 rounded-xl bg-white/90 backdrop-blur-sm border border-amber-200/90 text-xs shadow-sm">
+                    <span class="block text-[10px] font-bold uppercase text-amber-700">Solo/Duo (${selectedLolYear})</span>
+                    <strong class="text-stone-900">${y.solo}</strong>
+                  </div>
+                  <div class="px-3.5 py-2 rounded-xl bg-white/85 backdrop-blur-sm border border-stone-200/80 text-xs shadow-sm">
+                    <span class="block text-[10px] font-bold uppercase text-stone-500">Flex (${selectedLolYear})</span>
+                    <strong class="text-stone-800">${y.flex}</strong>
+                  </div>
                 </div>
               </div>
+              <p class="text-xs text-stone-600 mt-3 leading-relaxed">
+                <strong>Resumo em ${yearLabel}:</strong> ${y.note}
+              </p>
             </div>
-            <p class="text-xs text-stone-600 mt-3 leading-relaxed">
-              <strong>Resumo em ${yearLabel}:</strong> ${y.note}
-            </p>
           </div>
         `;
       }).join('');
@@ -1802,7 +2003,11 @@
         ...appData.cycling,
         ...appData.bodySkills
       ];
-      renderStatsBanner('exercise-stats-banner', 'Exercício (Resistência, Físicos & Dança)', allExerciseItems);
+      renderStatsBanner('exercise-stats-banner', 'Exercício (Resistência, Físicos & Dança)', allExerciseItems, {
+        kicker: 'Performance & Corpo',
+        bgImg: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1400&q=80',
+        bgPos: 'center 28%'
+      });
     }
 
     function filterEndurance(mode) {
@@ -1819,10 +2024,15 @@
     }
 
     function renderEnduranceRow(arrayKey, gridId) {
+      const sportTopBorder = arrayKey === 'running'
+        ? 'border-t-2 border-t-amber-400'
+        : arrayKey === 'swimming'
+          ? 'border-t-2 border-t-sky-400'
+          : 'border-t-2 border-t-emerald-400';
       document.getElementById(gridId).innerHTML = appData[arrayKey].map(item => `
-        <div class="theme-card flex flex-col justify-between">
+        <div class="theme-card group flex flex-col justify-between ${sportTopBorder}">
           <div class="card-img-header" style="height: 124px;">
-            <img src="${item.img}" alt="${item.sport} ${item.dist}" loading="lazy" class="w-full h-full object-cover" />
+            <img src="${item.img}" alt="${item.sport} ${item.dist}" loading="lazy" class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />
             <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 rounded-full text-xs font-bold bg-white/95 text-stone-900 border border-amber-200/80 shadow-sm">
               ${item.dist}
             </span>
@@ -1941,7 +2151,11 @@
 
       const pool = appData.knowledgeItems.filter(i => selectedKnowledgeCat === 'all' || i.category === selectedKnowledgeCat);
       const catObj = appData.knowledgeCategories.find(c => c.id === selectedKnowledgeCat);
-      renderStatsBanner('knowledge-stats-banner', catObj ? catObj.name : 'Todos', pool);
+      renderStatsBanner('knowledge-stats-banner', catObj ? catObj.name : 'Todos', pool, {
+        kicker: 'Biblioteca & Idiomas',
+        bgImg: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400&q=80',
+        bgPos: 'center 35%'
+      });
 
       let list = pool.filter(i => statusFilter === 'all' || String(i.status).toLowerCase() === statusFilter);
       list.sort((a, b) => {
@@ -2369,113 +2583,6 @@
       container.innerHTML = `<svg viewBox="0 0 380 345" class="w-full h-full">${rects}</svg>`;
     }
 
-    // ================= 7. RENDERIZAR ABA CÍRCULO (ALL-TIME) =================
-    const CIRCLE_PILLARS = [
-      { key: 'contrib',    label: 'Impacto',           icon: '🌍', max: 22 },
-      { key: 'skills',     label: 'Prática & Corpo',   icon: '🛠️', max: 20 },
-      { key: 'intellect',  label: 'Intelecto & Obra',  icon: '🧠', max: 18 },
-      { key: 'wealth',     label: 'Patrimônio',        icon: '🏛️', max: 15 },
-      { key: 'aesthetics', label: 'Estética',          icon: '✨', max: 13 },
-      { key: 'family',     label: 'Família & Caráter', icon: '🏡', max: 12 }
-    ];
-
-    function buildCircleAvatar(p) {
-      if (p.avatar) {
-        return `<img src="${p.avatar}" alt="${p.name}" class="w-12 h-12 rounded-2xl object-cover border border-amber-200 bg-amber-50 shrink-0 shadow-sm" />`;
-      }
-      return `<div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-50 border border-amber-300 text-amber-900 flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">${p.initials || p.name.slice(0, 2).toUpperCase()}</div>`;
-    }
-
-    function countStrongPillars(p) {
-      return CIRCLE_PILLARS.filter(pl => ((p.pillars && p.pillars[pl.key]) || 0) / pl.max >= 0.72).length;
-    }
-
-    function renderSocialCircle() {
-      const headerEl = document.getElementById('circle-header-banner');
-      const containerEl = document.getElementById('social-circle-container');
-      if (!headerEl || !containerEl) return;
-
-      const sorted = [...appData.socialCircle].sort((a, b) => {
-        if (b.score !== a.score) return b.score - a.score;
-        return countStrongPillars(b) - countStrongPillars(a);
-      });
-
-      headerEl.innerHTML = `
-        <div class="bg-white border border-amber-200/80 rounded-2xl px-6 py-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 class="text-xl font-bold text-stone-900">🌟 Círculo</h2>
-            <p class="text-xs text-stone-500 mt-0.5">Pessoas marcantes da vida</p>
-          </div>
-          <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 whitespace-nowrap">
-            ${sorted.length} Pessoas
-          </span>
-        </div>
-      `;
-
-      containerEl.innerHTML = sorted.map((p, idx) => {
-        const pos = idx + 1;
-        const borderClass = pos === 1
-          ? 'border-amber-300 bg-gradient-to-br from-white to-amber-50/40'
-          : 'border-stone-200 bg-white';
-
-        const viradaNum = parseFloat(String(p.virada || '0'));
-        const viradaBadge = viradaNum >= 3
-          ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-300 whitespace-nowrap">🐎 Virada ${p.virada}</span>`
-          : '';
-
-        const pillarBarsHtml = CIRCLE_PILLARS.map(pl => {
-          const val = (p.pillars && typeof p.pillars[pl.key] === 'number') ? p.pillars[pl.key] : 0;
-          const pct = Math.min(100, Math.max(0, (val / pl.max) * 100)).toFixed(0);
-          return `
-            <div class="bg-stone-50/80 rounded-xl px-3 py-2 border border-stone-200/70">
-              <div class="flex items-center justify-between gap-2 text-xs">
-                <span class="font-semibold text-stone-700">${pl.icon} ${pl.label}</span>
-                <strong class="text-amber-900 whitespace-nowrap">${val}/${pl.max}</strong>
-              </div>
-              <div class="w-full h-1.5 bg-amber-100/80 rounded-full overflow-hidden mt-1.5">
-                <div class="h-full gold-progress-fill rounded-full" style="width: ${pct}%"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <div class="border ${borderClass} rounded-2xl p-5 shadow-sm transition hover:shadow-md">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
-              <div class="flex items-center gap-3.5 min-w-0">
-                ${getRankMedalBadge(pos)}
-                ${buildCircleAvatar(p)}
-                <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="text-base font-bold text-stone-900">${p.name}</h3>
-                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Tier ${p.tier}</span>
-                    ${viradaBadge}
-                  </div>
-                  <p class="text-xs text-stone-500 mt-0.5">${p.relation} • ${p.role}</p>
-                </div>
-              </div>
-
-              <div class="self-start sm:self-center shrink-0">
-                <div class="text-right bg-amber-50/60 border border-amber-200/80 px-4 py-2 rounded-xl whitespace-nowrap">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800">Nota</span>
-                  <span class="inline-flex items-baseline gap-1 whitespace-nowrap">
-                    <span class="text-2xl font-bold text-stone-900">${p.score.toFixed(1)}</span>
-                    <span class="text-xs font-normal text-stone-400">/ 100</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5 pt-4">
-              ${pillarBarsHtml}
-            </div>
-
-            <p class="text-xs text-stone-600 mt-3 pt-3 border-t border-stone-100 leading-relaxed">${p.summary}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
     // Inicialização Geral
     renderLifePills();
     renderLife();
@@ -2494,7 +2601,6 @@
     renderKnowledge();
     renderMapSection();
     initInteractiveMaps();
-    renderSocialCircle();
   </script>
 </body>
 </html>
