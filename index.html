@@ -37,9 +37,9 @@
     }
 
     .tab-btn {
-      padding: 9px 16px;
+      padding: 8px 13px;
       border-radius: 9999px;
-      font-size: 0.875rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: #57534E;
       background: transparent;
@@ -112,8 +112,8 @@
 
   <!-- CABEÇALHO BRANCO & DOURADO -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-amber-200/70 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-3">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3 shrink-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-300 text-amber-700 flex items-center justify-center text-xl shadow-sm">
           🏆
         </div>
@@ -123,7 +123,7 @@
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-1.5 bg-stone-100/80 p-1.5 rounded-2xl border border-stone-200/90">
+      <nav class="flex flex-wrap lg:flex-nowrap items-center gap-1 bg-stone-100/80 p-1.5 rounded-2xl border border-stone-200/90">
         <button class="tab-btn active flex items-center gap-1.5" onclick="switchTab('conquistas', this)">
           <span>🏆</span><span>Conquistas</span>
         </button>
@@ -149,7 +149,7 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 pt-8 space-y-8">
+  <main class="max-w-7xl mx-auto px-4 pt-8 space-y-8">
 
     <!-- ================= ABA 1: CONQUISTAS ================= -->
     <section id="tab-conquistas" class="tab-panel active space-y-6">
@@ -206,26 +206,27 @@
           <div class="flex items-center gap-3">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSo6qWVOmfeqZ_cPQ8w46kRat-vFeS5pzNt4dimW8IpBw&s=10" class="w-11 h-11 rounded-xl border border-amber-200 object-cover shadow-sm" alt="LoL" />
             <div>
-              <h2 class="text-lg font-bold text-stone-900">Ranking Oficial dos Amigos — League of Legends</h2>
+              <h2 class="text-lg font-bold text-stone-900">Ranking Oficial — League of Legends</h2>
               <p id="lol-rank-subtitle" class="text-xs text-stone-500">Avaliação multifacetada (0 a 100 pts) combinando OP.GG + LeagueOfGraphs + Histórico de Temporadas</p>
             </div>
           </div>
-          <span id="lol-rank-counter" class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">
-            12 Jogadores Analisados • Todos os Tempos
+          <span id="lol-rank-counter" class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 whitespace-nowrap">
+            12 Jogadores • Todos os Tempos
           </span>
         </div>
 
         <!-- Seletor Todos os Tempos vs Por Ano -->
         <div class="pt-3 border-t border-stone-100 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">✦ Seletor de Período (Todos os Tempos ou Por Ano)</span>
-            <span class="text-[11px] text-stone-400">2026 avalia apenas S2026 • Todos os Tempos inclui histórico, maestria e Challenges</span>
+          <div class="flex items-center">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">✦ Período</span>
           </div>
           <div id="lol-year-selector" class="flex flex-wrap items-center gap-1.5"></div>
         </div>
 
         <div id="lol-pillars-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1"></div>
       </div>
+
+      <div id="lol-highlights-bar" class="hidden"></div>
 
       <div id="lol-rank-container" class="space-y-4"></div>
     </section>
@@ -623,73 +624,73 @@
       ],
       lifeAchievements: [
         // CASAMENTO (Base: 08/11/2026) & FILHOS
-        { category: 'Casamento', title: 'Casamento Oficial', status: 'unlocked', rarity: 50.0, date: '08/11/2026', desc: 'Celebração do casamento e início oficial da vida a dois.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '1 Ano: Bodas de Papel', status: 'hunting', rarity: 46.0, date: '08/11/2027', desc: 'Representa o início frágil e flexível do primeiro ano de casados.', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80' },
-        { category: 'Casamento', title: '2 Anos: Bodas de Algodão', status: 'hunting', rarity: 44.2, date: '08/11/2028', desc: 'Segundo aniversário de casamento.', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80' },
-        { category: 'Casamento', title: '3 Anos: Bodas de Trigo ou Couro', status: 'hunting', rarity: 42.5, date: '08/11/2029', desc: 'Terceiro aniversário de casamento.', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80' },
-        { category: 'Casamento', title: '4 Anos: Bodas de Flores ou Frutas', status: 'hunting', rarity: 40.8, date: '08/11/2030', desc: 'Quarto aniversário de casamento.', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80' },
-        { category: 'Casamento', title: '5 Anos: Bodas de Madeira ou Ferro', status: 'hunting', rarity: 39.0, date: '08/11/2031', desc: 'Primeiro lustro de união sólida.', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80' },
-        { category: 'Casamento', title: '10 Anos: Bodas de Estanho ou Zinco', status: 'hunting', rarity: 32.5, date: '08/11/2036', desc: 'Uma década completa de casamento.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '15 Anos: Bodas de Cristal', status: 'hunting', rarity: 26.8, date: '08/11/2041', desc: 'Quinze anos de transparência e solidez.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: 'Casamento Oficial', status: 'unlocked', rarity: 52.0, date: '08/11/2026', desc: 'Celebração do casamento e início oficial da vida a dois.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '1 Ano: Bodas de Papel', status: 'hunting', rarity: 49.5, date: '08/11/2027', desc: 'Representa o início frágil e flexível do primeiro ano de casados.', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80' },
+        { category: 'Casamento', title: '2 Anos: Bodas de Algodão', status: 'hunting', rarity: 47.5, date: '08/11/2028', desc: 'Segundo aniversário de casamento.', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80' },
+        { category: 'Casamento', title: '3 Anos: Bodas de Trigo ou Couro', status: 'hunting', rarity: 45.5, date: '08/11/2029', desc: 'Terceiro aniversário de casamento.', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80' },
+        { category: 'Casamento', title: '4 Anos: Bodas de Flores ou Frutas', status: 'hunting', rarity: 43.5, date: '08/11/2030', desc: 'Quarto aniversário de casamento.', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80' },
+        { category: 'Casamento', title: '5 Anos: Bodas de Madeira ou Ferro', status: 'hunting', rarity: 41.5, date: '08/11/2031', desc: 'Primeiro lustro de união sólida.', img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80' },
+        { category: 'Casamento', title: '10 Anos: Bodas de Estanho ou Zinco', status: 'hunting', rarity: 33.5, date: '08/11/2036', desc: 'Uma década completa de casamento.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '15 Anos: Bodas de Cristal', status: 'hunting', rarity: 27.0, date: '08/11/2041', desc: 'Quinze anos de transparência e solidez.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
         { category: 'Casamento', title: '20 Anos: Bodas de Porcelana', status: 'hunting', rarity: 21.5, date: '08/11/2046', desc: 'Duas décadas de história construída.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '25 Anos: Bodas de Prata', status: 'hunting', rarity: 16.8, date: '08/11/2051', desc: 'Marco histórico tradicional de um quarto de século com coroa de prata.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '30 Anos: Bodas de Pérola', status: 'hunting', rarity: 12.4, date: '08/11/2056', desc: 'Três décadas de união.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '35 Anos: Bodas de Coral', status: 'hunting', rarity: 8.9, date: '08/11/2061', desc: 'Trinta e cinco anos de matrimônio.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '40 Anos: Bodas de Rubi', status: 'hunting', rarity: 6.1, date: '08/11/2066', desc: 'Quatro décadas de vida compartilhada.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '45 Anos: Bodas de Safira', status: 'hunting', rarity: 3.8, date: '08/11/2071', desc: 'Quarenta e cinco anos de união.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '50 Anos: Bodas de Ouro', status: 'hunting', rarity: 2.2, date: '08/11/2076', desc: 'Marco histórico tradicional de meio século com coroa de ouro.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '55 Anos: Bodas de Esmeralda', status: 'hunting', rarity: 1.1, date: '08/11/2081', desc: 'Cinquenta e cinco anos de casamento.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '60 Anos: Bodas de Diamante', status: 'hunting', rarity: 0.45, date: '08/11/2086', desc: 'Sessenta anos indestrutíveis.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '65 Anos: Bodas de Platina', status: 'hunting', rarity: 0.12, date: '08/11/2091', desc: 'Sessenta e cinco anos de matrimônio.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '70 Anos: Bodas de Vinho', status: 'hunting', rarity: 0.03, date: '08/11/2096', desc: 'Sete décadas completas de história.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: '75 Anos: Bodas de Brilhante', status: 'hunting', rarity: 0.004, date: '08/11/2101', desc: 'Setenta e cinco anos de união.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
-        { category: 'Casamento', title: 'Ter 1 Filho', status: 'hunting', rarity: 48.5, date: 'Futuro', desc: 'Virar pai.', img: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80' },
-        { category: 'Casamento', title: 'Ter 2 Filhos', status: 'hunting', rarity: 37.0, date: 'Futuro', desc: 'Expandir a família com dois filhos.', img: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600&q=80' },
+        { category: 'Casamento', title: '25 Anos: Bodas de Prata', status: 'hunting', rarity: 16.5, date: '08/11/2051', desc: 'Marco histórico tradicional de um quarto de século com coroa de prata.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '30 Anos: Bodas de Pérola', status: 'hunting', rarity: 12.0, date: '08/11/2056', desc: 'Três décadas de união.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '35 Anos: Bodas de Coral', status: 'hunting', rarity: 8.5, date: '08/11/2061', desc: 'Trinta e cinco anos de matrimônio.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '40 Anos: Bodas de Rubi', status: 'hunting', rarity: 5.8, date: '08/11/2066', desc: 'Quatro décadas de vida compartilhada.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '45 Anos: Bodas de Safira', status: 'hunting', rarity: 3.5, date: '08/11/2071', desc: 'Quarenta e cinco anos de união.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '50 Anos: Bodas de Ouro', status: 'hunting', rarity: 2.0, date: '08/11/2076', desc: 'Marco histórico tradicional de meio século com coroa de ouro.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '55 Anos: Bodas de Esmeralda', status: 'hunting', rarity: 0.95, date: '08/11/2081', desc: 'Cinquenta e cinco anos de casamento.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '60 Anos: Bodas de Diamante', status: 'hunting', rarity: 0.38, date: '08/11/2086', desc: 'Sessenta anos indestrutíveis.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '65 Anos: Bodas de Platina', status: 'hunting', rarity: 0.10, date: '08/11/2091', desc: 'Sessenta e cinco anos de matrimônio.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '70 Anos: Bodas de Vinho', status: 'hunting', rarity: 0.02, date: '08/11/2096', desc: 'Sete décadas completas de história.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: '75 Anos: Bodas de Brilhante', status: 'hunting', rarity: 0.003, date: '08/11/2101', desc: 'Setenta e cinco anos de união.', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80' },
+        { category: 'Casamento', title: 'Ter 1 Filho', status: 'hunting', rarity: 51.0, date: 'Futuro', desc: 'Virar pai.', img: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80' },
+        { category: 'Casamento', title: 'Ter 2 Filhos', status: 'hunting', rarity: 39.0, date: 'Futuro', desc: 'Expandir a família com dois filhos.', img: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600&q=80' },
 
         // PRODUÇÃO
-        { category: 'Produção', title: 'Fazer um Site', status: 'unlocked', rarity: 1.8, date: '2026-10', desc: 'Construir e publicar um site próprio funcional na internet.', img: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80' },
-        { category: 'Produção', title: 'Fazer um Painel no Power BI', status: 'unlocked', rarity: 0.35, date: '2026-10', desc: 'Dashboard real criado no Power BI: Sala de Situação de Saúde — Planaltina/GO (SINASC).', img: POWER_BI_IMG, imgContain: true },
-        { category: 'Produção', title: 'Fazer um Aplicativo de Celular', status: 'hunting', rarity: 0.22, date: 'Meta', desc: 'Desenvolver e compilar um aplicativo mobile funcional.', img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80' },
-        { category: 'Produção', title: 'Fazer um Jogo', status: 'hunting', rarity: 0.18, date: 'Meta', desc: 'Programar e estruturar um jogo digital completo jogável.', img: 'https://images.unsplash.com/photo-1556438064-2d7646166914?w=600&q=80' },
+        { category: 'Produção', title: 'Fazer um Site', status: 'unlocked', rarity: 1.2, date: '2026-10', desc: 'Construir e publicar um site próprio funcional na internet.', img: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80' },
+        { category: 'Produção', title: 'Fazer um Painel no Power BI', status: 'unlocked', rarity: 0.18, date: '2026-10', desc: 'Dashboard real criado no Power BI: Sala de Situação de Saúde — Planaltina/GO (SINASC).', img: POWER_BI_IMG, imgContain: true },
+        { category: 'Produção', title: 'Fazer um Aplicativo de Celular', status: 'hunting', rarity: 0.20, date: 'Meta', desc: 'Desenvolver e compilar um aplicativo mobile funcional.', img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80' },
+        { category: 'Produção', title: 'Fazer um Jogo', status: 'hunting', rarity: 0.12, date: 'Meta', desc: 'Programar e estruturar um jogo digital completo jogável.', img: 'https://images.unsplash.com/photo-1556438064-2d7646166914?w=600&q=80' },
 
         // UTILIDADES
-        { category: 'Utilidades', title: 'Montar um Móvel', status: 'unlocked', rarity: 42.0, date: '2026', desc: 'Montar um móvel doméstico completo por conta própria.', img: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80' },
-        { category: 'Utilidades', title: 'Pintar a Casa', status: 'hunting', rarity: 34.0, date: 'Meta', desc: 'Preparar e pintar paredes ou cômodos da residência.', img: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600&q=80' },
-        { category: 'Utilidades', title: 'Trocar o Mecanismo de uma Porta', status: 'unlocked', rarity: 11.5, date: '2026', desc: 'Substituir fechadura, cilindro e maçaneta de uma porta.', img: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=600&q=80' },
-        { category: 'Utilidades', title: 'Trocar o Mecanismo de Dentro do Vaso', status: 'unlocked', rarity: 10.2, date: '2026', desc: 'Realizar o reparo da torre de entrada/descarga da caixa acoplada.', img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80' },
-        { category: 'Utilidades', title: 'Trocar um Chuveiro', status: 'hunting', rarity: 9.5, date: 'Meta', desc: 'Instalar ou substituir a resistência/chuveiro elétrico com segurança.', img: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=600&q=80' },
-        { category: 'Utilidades', title: 'Trocar Óleo de um Carro Sozinho', status: 'unlocked', rarity: 7.8, date: '2024', desc: 'Drenar o óleo antigo, substituir o filtro e abastecer o óleo novo.', img: 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600&q=80' },
-        { category: 'Utilidades', title: 'Montar um Computador', status: 'hunting', rarity: 2.4, date: 'Meta', desc: 'Montar placa-mãe, processador, RAM, armazenamento, fonte e gabinete do zero.', img: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600&q=80' },
+        { category: 'Utilidades', title: 'Montar um Móvel', status: 'unlocked', rarity: 35.0, date: '2026', desc: 'Montar um móvel doméstico completo por conta própria.', img: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80' },
+        { category: 'Utilidades', title: 'Pintar a Casa', status: 'hunting', rarity: 30.0, date: 'Meta', desc: 'Preparar e pintar paredes ou cômodos da residência.', img: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600&q=80' },
+        { category: 'Utilidades', title: 'Trocar o Mecanismo de uma Porta', status: 'unlocked', rarity: 6.5, date: '2026', desc: 'Substituir fechadura, cilindro e maçaneta de uma porta.', img: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=600&q=80' },
+        { category: 'Utilidades', title: 'Trocar o Mecanismo de Dentro do Vaso', status: 'unlocked', rarity: 5.0, date: '2026', desc: 'Realizar o reparo da torre de entrada/descarga da caixa acoplada.', img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80' },
+        { category: 'Utilidades', title: 'Trocar um Chuveiro', status: 'hunting', rarity: 6.0, date: 'Meta', desc: 'Instalar ou substituir a resistência/chuveiro elétrico com segurança.', img: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=600&q=80' },
+        { category: 'Utilidades', title: 'Trocar Óleo de um Carro Sozinho', status: 'unlocked', rarity: 5.5, date: '2024', desc: 'Drenar o óleo antigo, substituir o filtro e abastecer o óleo novo.', img: 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600&q=80' },
+        { category: 'Utilidades', title: 'Montar um Computador', status: 'hunting', rarity: 0.9, date: 'Meta', desc: 'Montar placa-mãe, processador, RAM, armazenamento, fonte e gabinete do zero.', img: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600&q=80' },
 
         // HABILIDADES & VIVÊNCIAS
-        { category: 'Habilidades', title: 'Digitar sem Ver (Touch Typing)', status: 'hunting', rarity: 8.5, date: 'Meta', desc: 'Digitar em alta velocidade usando todos os dedos sem olhar para o teclado.', img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=80' },
-        { category: 'Habilidades', title: 'Pen Spinning (Girar Caneta)', status: 'hunting', rarity: 1.2, date: 'Meta', desc: 'Dominar manobras e giros contínuos de caneta entre os dedos (ThumbAround, Sonic, Charge).', img: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600&q=80' },
-        { category: 'Habilidades', title: 'Ler Tarô (78 Arcanos)', status: 'hunting', rarity: 0.40, date: 'Meta', desc: 'Dominar a simbologia dos 22 Arcanos Maiores e 56 Menores e realizar tiragens completas.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tarot_cards_-_3_card_spread.jpg?width=800' },
-        { category: 'Habilidades', title: 'Participar dos Maiores Festivais do Mundo', status: 'hunting', rarity: 0.35, date: 'Meta', desc: 'Estar presencialmente nos maiores mega-festivais globais (Tomorrowland, Rock in Rio, Coachella, Lollapalooza).', img: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&q=80' },
+        { category: 'Habilidades', title: 'Digitar sem Ver (Touch Typing)', status: 'hunting', rarity: 10.0, date: 'Meta', desc: 'Digitar em alta velocidade usando todos os dedos sem olhar para o teclado.', img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=80' },
+        { category: 'Habilidades', title: 'Pen Spinning (Girar Caneta)', status: 'hunting', rarity: 0.7, date: 'Meta', desc: 'Dominar manobras e giros contínuos de caneta entre os dedos (ThumbAround, Sonic, Charge).', img: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600&q=80' },
+        { category: 'Habilidades', title: 'Ler Tarô (78 Arcanos)', status: 'hunting', rarity: 0.06, date: 'Meta', desc: 'Dominar a simbologia dos 22 Arcanos Maiores e 56 Menores e realizar tiragens completas.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tarot_cards_-_3_card_spread.jpg?width=800' },
+        { category: 'Habilidades', title: 'Participar dos Maiores Festivais do Mundo', status: 'hunting', rarity: 0.25, date: 'Meta', desc: 'Estar presencialmente nos maiores mega-festivais globais (Tomorrowland, Rock in Rio, Coachella, Lollapalooza).', img: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&q=80' },
 
         // TOCAR & CANTAR
-        { category: 'Tocar', title: 'Cantar', status: 'hunting', rarity: 14.0, date: 'Meta', desc: 'Cantar com afinação, controle vocal e no ritmo.', img: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80' },
-        { category: 'Tocar', title: 'Tocar Violão', status: 'hunting', rarity: 5.5, date: 'Meta', desc: 'Tocar músicas completas, acordes e dedilhados no violão.', img: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&q=80' },
-        { category: 'Tocar', title: 'Tocar Piano', status: 'hunting', rarity: 3.6, date: 'Meta', desc: 'Tocar peças com independência das duas mãos no piano/teclado.', img: 'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=600&q=80' },
-        { category: 'Tocar', title: 'Tocar Guitarra', status: 'hunting', rarity: 2.8, date: 'Meta', desc: 'Dominar bases, riffs e solos na guitarra elétrica.', img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80' },
-        { category: 'Tocar', title: 'Tocar Bateria', status: 'hunting', rarity: 1.4, date: 'Meta', desc: 'Manter grooves e viradas coordenando os quatro membros.', img: 'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=600&q=80' },
-        { category: 'Tocar', title: 'Tocar Triângulo', status: 'hunting', rarity: 1.2, date: 'Meta', desc: 'Executar a levada rítmica contínua com abertura e abafamento.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Triangle_001.jpg?width=800' },
-        { category: 'Tocar', title: 'Tocar Ukulele', status: 'hunting', rarity: 1.1, date: 'Meta', desc: 'Tocar repertório de acordes e batidas no ukulele.', img: 'https://images.unsplash.com/photo-1541689592655-f5f52825a3b8?w=600&q=80' },
-        { category: 'Tocar', title: 'Tocar Violino', status: 'hunting', rarity: 0.65, date: 'Meta', desc: 'Dominar postura de arco e afinação no violino.', img: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=600&q=80' },
-        { category: 'Tocar', title: 'Tocar Pandeiro', status: 'hunting', rarity: 0.35, date: 'Meta', desc: 'Fazer a levada tradicional de samba/choro no pandeiro.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pandeiro.jpg?width=800' },
-        { category: 'Tocar', title: 'Tocar Sanfona', status: 'hunting', rarity: 0.25, date: 'Meta', desc: 'Coordenar fole, baixos e teclado no acordeão/sanfona.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Accordion.JPG?width=800' },
-        { category: 'Tocar', title: 'Tocar Saxofone', status: 'hunting', rarity: 0.22, date: 'Meta', desc: 'Dominar embocadura e escala melódica no saxofone.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/A_Saxophone.jpg?width=800' },
-        { category: 'Tocar', title: 'Tocar Berimbau', status: 'hunting', rarity: 0.04, date: 'Meta', desc: 'Executar os toques tradicionais de capoeira no berimbau.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Berimbau_1.jpg?width=800' },
+        { category: 'Tocar', title: 'Cantar', status: 'hunting', rarity: 12.0, date: 'Meta', desc: 'Cantar com afinação, controle vocal e no ritmo.', img: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80' },
+        { category: 'Tocar', title: 'Tocar Violão', status: 'hunting', rarity: 2.0, date: 'Meta', desc: 'Tocar músicas completas, acordes e dedilhados no violão.', img: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&q=80' },
+        { category: 'Tocar', title: 'Tocar Piano', status: 'hunting', rarity: 1.5, date: 'Meta', desc: 'Tocar peças com independência das duas mãos no piano/teclado.', img: 'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=600&q=80' },
+        { category: 'Tocar', title: 'Tocar Guitarra', status: 'hunting', rarity: 1.0, date: 'Meta', desc: 'Dominar bases, riffs e solos na guitarra elétrica.', img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80' },
+        { category: 'Tocar', title: 'Tocar Bateria', status: 'hunting', rarity: 0.5, date: 'Meta', desc: 'Manter grooves e viradas coordenando os quatro membros.', img: 'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=600&q=80' },
+        { category: 'Tocar', title: 'Tocar Triângulo', status: 'hunting', rarity: 0.06, date: 'Meta', desc: 'Executar a levada rítmica contínua com abertura e abafamento.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Triangle_001.jpg?width=800' },
+        { category: 'Tocar', title: 'Tocar Ukulele', status: 'hunting', rarity: 0.25, date: 'Meta', desc: 'Tocar repertório de acordes e batidas no ukulele.', img: 'https://images.unsplash.com/photo-1541689592655-f5f52825a3b8?w=600&q=80' },
+        { category: 'Tocar', title: 'Tocar Violino', status: 'hunting', rarity: 0.35, date: 'Meta', desc: 'Dominar postura de arco e afinação no violino.', img: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=600&q=80' },
+        { category: 'Tocar', title: 'Tocar Pandeiro', status: 'hunting', rarity: 0.12, date: 'Meta', desc: 'Fazer a levada tradicional de samba/choro no pandeiro.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pandeiro.jpg?width=800' },
+        { category: 'Tocar', title: 'Tocar Sanfona', status: 'hunting', rarity: 0.12, date: 'Meta', desc: 'Coordenar fole, baixos e teclado no acordeão/sanfona.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Accordion.JPG?width=800' },
+        { category: 'Tocar', title: 'Tocar Saxofone', status: 'hunting', rarity: 0.15, date: 'Meta', desc: 'Dominar embocadura e escala melódica no saxofone.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/A_Saxophone.jpg?width=800' },
+        { category: 'Tocar', title: 'Tocar Berimbau', status: 'hunting', rarity: 0.02, date: 'Meta', desc: 'Executar os toques tradicionais de capoeira no berimbau.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Berimbau_1.jpg?width=800' },
 
         // DIREÇÃO & PILOTAGEM
-        { category: 'Direção', title: 'Saber Dirigir Automático', status: 'unlocked', rarity: 31.0, date: '2026', desc: 'Habilitado e conduzindo veículo regularmente no trânsito.', img: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600&q=80' },
-        { category: 'Direção', title: 'Dirigir Carro Manual', status: 'unlocked', rarity: 19.5, date: '2024', desc: 'Domínio de embreagem, controle em ladeira e câmbio manual.', img: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80' },
-        { category: 'Direção', title: 'Pilotar Moto', status: 'hunting', rarity: 16.5, date: 'Meta', desc: 'Equilíbrio, troca de marchas e condução de motocicleta.', img: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&q=80' },
-        { category: 'Direção', title: 'Pilotar Jet Ski', status: 'hunting', rarity: 1.9, date: 'Meta', desc: 'Conduzir moto aquática com segurança.', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80' },
-        { category: 'Direção', title: 'Dirigir Caminhão', status: 'hunting', rarity: 1.8, date: 'Meta', desc: 'Conduzir veículo pesado de carga.', img: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&q=80' },
-        { category: 'Direção', title: 'Pilotar Lancha', status: 'hunting', rarity: 1.4, date: 'Meta', desc: 'Navegar e manobrar embarcação a motor.', img: 'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=600&q=80' },
-        { category: 'Direção', title: 'Dirigir Ônibus', status: 'hunting', rarity: 0.65, date: 'Meta', desc: 'Conduzir veículo de grande porte para transporte de passageiros.', img: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80' },
-        { category: 'Direção', title: 'Pilotar Planador', status: 'hunting', rarity: 0.004, date: 'Meta', desc: 'Voo a vela em aeronave sem motor.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Glider_(sailplane).jpg?width=800' }
+        { category: 'Direção', title: 'Saber Dirigir Automático', status: 'unlocked', rarity: 22.0, date: '2026', desc: 'Habilitado e conduzindo veículo regularmente no trânsito.', img: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600&q=80' },
+        { category: 'Direção', title: 'Dirigir Carro Manual', status: 'unlocked', rarity: 16.0, date: '2024', desc: 'Domínio de embreagem, controle em ladeira e câmbio manual.', img: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80' },
+        { category: 'Direção', title: 'Pilotar Moto', status: 'hunting', rarity: 9.5, date: 'Meta', desc: 'Equilíbrio, troca de marchas e condução de motocicleta.', img: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&q=80' },
+        { category: 'Direção', title: 'Pilotar Jet Ski', status: 'hunting', rarity: 0.65, date: 'Meta', desc: 'Conduzir moto aquática com segurança.', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80' },
+        { category: 'Direção', title: 'Dirigir Caminhão', status: 'hunting', rarity: 0.75, date: 'Meta', desc: 'Conduzir veículo pesado de carga.', img: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&q=80' },
+        { category: 'Direção', title: 'Pilotar Lancha', status: 'hunting', rarity: 0.45, date: 'Meta', desc: 'Navegar e manobrar embarcação a motor.', img: 'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=600&q=80' },
+        { category: 'Direção', title: 'Dirigir Ônibus', status: 'hunting', rarity: 0.22, date: 'Meta', desc: 'Conduzir veículo de grande porte para transporte de passageiros.', img: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80' },
+        { category: 'Direção', title: 'Pilotar Planador', status: 'hunting', rarity: 0.003, date: 'Meta', desc: 'Voo a vela em aeronave sem motor.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Glider_(sailplane).jpg?width=800' }
       ],
 
       // --- ABA 2: JOGOS ---
@@ -704,26 +705,26 @@
         { game: 'League of Legends', title: 'Arena God (Deus da Arena)', status: 'hunting', rarity: 0.1, rarityUnit: 'dos jogadores', date: '2026', desc: 'Vencer em 1º lugar no modo Arena com 60 campeões diferentes.', img: 'https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/5568f896b459de6eca8e27e0b3bebe091d0f5efd-1751x985.jpg?accountingTag=LoL' },
         { game: 'League of Legends', title: 'Bots da Maldição do Veigar', status: 'unlocked', rarity: 9, rarityUnit: 'dos jogadores', date: '2024', desc: 'Vencer o Doom bots Maldição do Veigar.', img: 'https://wiki.leagueoflegends.com/en-us/images/thumb/Doom_Bots_2025_Promo.jpg/500px-Doom_Bots_2025_Promo.jpg?12f9b' },
         { game: 'League of Legends', title: 'Odisseia: Extração (Modo Mais Difícil)', status: 'unlocked', rarity: 2.9, rarityUnit: 'dos jogadores', date: '2018', desc: 'Completar o nível máximo de dificuldade do evento Odisseia.', img: 'https://static.wikia.nocookie.net/leagueoflegends/images/a/a1/Odyssey_2018_Promo_01.jpg/revision/latest?cb=20180913135244' },
-        { game: 'Wild Rift', title: 'Monarca no Wild Rift', status: 'unlocked', rarity: 2.0, rarityUnit: 'dos jogadores', date: '2025', desc: 'Rank máximo da fila normal Wild Rift.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFcSX4F1G09X8VqkaWgFapfEWj4p5SLS2sG0fV-37lQTqxIqH_0FONpvkM&s=10' },
-        { game: 'Wild Rift', title: 'Lenda no Wild Rift', status: 'unlocked', rarity: 2.0, rarityUnit: 'dos jogadores', date: '2025', desc: 'Rank máximo na fila lendária do Wild Rift.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2sZGuw2qcyHOxeVjM5Jfj27EOJapmZFKJ7h3urtmQH3kg2ZE0Myd4QD0&s=10' },
+        { game: 'Wild Rift', title: 'Monarca no Wild Rift', status: 'hunting', rarity: 0.05, rarityUnit: 'dos jogadores', date: 'Meta', desc: 'Rank máximo da fila normal Wild Rift.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFcSX4F1G09X8VqkaWgFapfEWj4p5SLS2sG0fV-37lQTqxIqH_0FONpvkM&s=10' },
+        { game: 'Wild Rift', title: 'Lenda no Wild Rift', status: 'hunting', rarity: 0.1, rarityUnit: 'dos jogadores', date: 'Meta', desc: 'Rank máximo na fila lendária do Wild Rift.', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2sZGuw2qcyHOxeVjM5Jfj27EOJapmZFKJ7h3urtmQH3kg2ZE0Myd4QD0&s=10' },
 
-        { game: 'Saber Jogar', title: 'Saber Jogar Damas', status: 'unlocked', rarity: 28.0, rarityUnit: 'da população mundial', date: 'Concluído', desc: 'Domínio das regras e estratégias de captura no tabuleiro de Damas.', img: 'https://images.unsplash.com/photo-1611195974226-a6a9be9dd763?w=600&q=80' },
-        { game: 'Saber Jogar', title: 'Saber Jogar Xadrez', status: 'hunting', rarity: 15.0, rarityUnit: 'da população mundial', date: 'Meta', desc: 'Conhecimento completo dos movimentos especiais, aberturas e xeque-mate.', img: 'https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=600&q=80' },
-        { game: 'Saber Jogar', title: 'Saber Jogar Poker', status: 'hunting', rarity: 8.5, rarityUnit: 'da população mundial', date: 'Meta', desc: 'Dominar a hierarquia de mãos, apostas e leitura de mesa no Texas Hold\'em.', img: 'https://images.unsplash.com/photo-1511193311914-0346f16efe90?w=600&q=80' },
-        { game: 'Saber Jogar', title: 'Saber Jogar Truco', status: 'unlocked', rarity: 2.2, rarityUnit: 'da população mundial', date: '2017', desc: 'Domínio das manilhas, sinais, blefes e contagem de tentos no Truco.', img: 'https://images.unsplash.com/photo-1541278107931-e006523892df?w=600&q=80' },
-        { game: 'Saber Jogar', title: 'Saber Jogar Gungi', status: 'hunting', rarity: 0.002, rarityUnit: 'da população mundial', date: 'Meta', desc: 'Aprender as regras táticas de empilhamento em 3 níveis do Gungi (Hunter x Hunter).', img: 'https://images.unsplash.com/photo-1528819622765-d6bcf132f793?w=600&q=80' }
+        { game: 'Saber Jogar', title: 'Saber Jogar Damas', status: 'unlocked', rarity: 15.0, rarityUnit: 'da população mundial', date: 'Concluído', desc: 'Domínio das regras e estratégias de captura no tabuleiro de Damas.', img: 'https://images.unsplash.com/photo-1611195974226-a6a9be9dd763?w=600&q=80' },
+        { game: 'Saber Jogar', title: 'Saber Jogar Xadrez', status: 'hunting', rarity: 10.0, rarityUnit: 'da população mundial', date: 'Meta', desc: 'Conhecimento completo dos movimentos especiais, aberturas e xeque-mate.', img: 'https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=600&q=80' },
+        { game: 'Saber Jogar', title: 'Saber Jogar Poker', status: 'hunting', rarity: 3.5, rarityUnit: 'da população mundial', date: 'Meta', desc: 'Dominar a hierarquia de mãos, apostas e leitura de mesa no Texas Hold\'em.', img: 'https://images.unsplash.com/photo-1511193311914-0346f16efe90?w=600&q=80' },
+        { game: 'Saber Jogar', title: 'Saber Jogar Truco', status: 'unlocked', rarity: 1.4, rarityUnit: 'da população mundial', date: '2017', desc: 'Domínio das manilhas, sinais, blefes e contagem de tentos no Truco.', img: 'https://images.unsplash.com/photo-1541278107931-e006523892df?w=600&q=80' },
+        { game: 'Saber Jogar', title: 'Saber Jogar Gungi', status: 'hunting', rarity: 0.001, rarityUnit: 'da população mundial', date: 'Meta', desc: 'Aprender as regras táticas de empilhamento em 3 níveis do Gungi (Hunter x Hunter).', img: 'https://images.unsplash.com/photo-1528819622765-d6bcf132f793?w=600&q=80' }
       ],
 
       // --- ABA 3: RANKING LOL (TODOS OS TEMPOS + HISTÓRICO POR ANO) ---
       lolYears: [
-        { id: 'all', label: '🏆 Todos os Tempos' },
-        { id: '2026', label: '2026' },
-        { id: '2025', label: '2025' },
-        { id: '2024', label: '2024' },
-        { id: '2023', label: '2023' },
-        { id: '2022', label: '2022' },
-        { id: '2021', label: '2021' },
-        { id: '2020', label: '2020' },
+        { id: 'all',  label: '🏆 Todos os Tempos' },
+        { id: '2026', label: '2026 (S16)' },
+        { id: '2025', label: '2025 (S15)' },
+        { id: '2024', label: '2024 (S14)' },
+        { id: '2023', label: '2023 (S13)' },
+        { id: '2022', label: '2022 (S12)' },
+        { id: '2021', label: '2021 (S11)' },
+        { id: '2020', label: '2020 (S10)' },
         { id: '2019', label: '2019 (S9)' },
         { id: '2018', label: '2018 (S8)' },
         { id: '2017', label: '2017 (S7)' },
@@ -731,30 +732,30 @@
       ],
       lolFriendsRank: [
         {
-          rank: 1, tier: 'S+', score: 94.5, name: 'Lurdes', riotId: 'joyboy#00007',
-          role: 'Mid (54%) / ADC (36%)',
-          currentElo: 'Mestre 132 LP (SoloQ) • Diamante 4 (Flex)',
-          peakElo: 'Mestre 162 LP (Top 0.60% BR)',
-          winrate: '52% (583 jogos S2026)',
-          kda: '3.26:1 (44% KP)',
-          dpmGpm: '908 DPM • 8.4 CS/m (1.94 Dano/Ouro)',
-          visionChallenges: '0.8 VSPM • 16.500 pts Challenges (Diamond I - Top 3.9%)',
-          signature: 'Fizz (#1.572 Mundial • 424k), Orianna (381k), Jinx (64% WR)',
-          summary: 'Líder em elo absoluto (Mestre 162 LP) e volume no High Elo. Tem farm de nível semi-profissional (8.4 CS/min de média geral em quase 600 jogos) e altíssima conversão de dano por ouro (908 DPM).',
+          rank: 1, tier: 'S+', score: 95.5, name: 'Lurdes', riotId: 'joyboy#00007',
+          role: 'Mid (56%) / ADC (33%)',
+          currentElo: 'Mestre 66 LP (SoloQ) • Esmeralda 1 71 LP (Flex)',
+          peakElo: 'Mestre 282 LP (Top 0.72% BR)',
+          winrate: '52% (649 jogos em 2026)',
+          kda: '3.28:1 (44% KP)',
+          dpmGpm: '891 DPM • 8.3 CS/m • 464 GPM',
+          visionChallenges: '0.80 VSPM • 6.50M Maestria • 16.500 Challenges',
+          signature: 'Fizz (431k), Orianna (394k), Ezreal (269k), Ahri (204k)',
+          summary: 'Líder absoluto em elo (Mestre 282 LP) e maestria (6,5M). Farm de nível semi-pro (8.3 CS/m), 464 GPM, 60% de vitória na rota e 2 Pentakills em 2026.',
           avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Fizz.png',
           s2026: {
-            score: 95.0, tier: 'S+',
-            elo: 'Mestre 132 LP (SoloQ) • Diamante 4 43 LP (Flex)',
-            peak: 'Mestre 162 LP na S2026 (Top 0.60% BR)',
-            winrate: '52% Geral (583 jogos na S2026)',
-            kda: '3.26:1 (44% KP)',
-            dpmGpm: '908 DPM • 8.4 CS/m (1.94 Dano/Ouro)',
-            visionPool: '0.80 VSPM • 68 campeões jogados na S2026',
-            signature: 'Fizz (67j, 57% WR), Ahri (50j, 54% WR), Jinx (44j, 64% WR), Orianna (37j, 54% WR)',
-            summary: 'Líder isolado da Temporada 2026: bateu Mestre 162 LP (Top 0.60% BR) mantendo 8.4 CS/min e 908 DPM em 583 partidas.'
+            score: 95.5, tier: 'S+',
+            elo: 'Mestre 66 LP (SoloQ) • Esmeralda 1 71 LP (Flex)',
+            peak: 'Mestre 282 LP (Top 0.72% BR)',
+            winrate: '52% (649 jogos • 323h)',
+            kda: '3.28:1 (44% KP • 60% Lane WR)',
+            dpmGpm: '891 DPM • 8.3 CS/m • 464 GPM',
+            visionPool: '0.80 VSPM • 71 campeões • 2 Pentakills',
+            signature: 'Fizz (75j, 53%), Ahri (68j, 51%), Orianna (48j, 54%), Jinx (45j, 64%)',
+            summary: 'Maior pico da temporada (Mestre 282 LP), líder em farm (8.3 CS/m), ouro (464 GPM) e fase de rotas (60%), fechando o ano com 2 Pentakills.'
           },
           yearly: {
-            '2026': { solo: 'Mestre 132 LP (Pico 162 LP)', flex: 'Diamante 4 43 LP', score: 7162, wr: '52% (583 jogos)', note: 'Top 0.60% BR na Solo/Duo com 8.4 CS/m e 908 DPM.' },
+            '2026': { solo: 'Mestre 66 LP (Pico 282 LP)', flex: 'Esmeralda 1 71 LP (Pico D4 43 LP)', score: 7282, wr: '52% (649 jogos)', note: 'Pico Mestre 282 LP (Top 0.72% BR), 8.3 CS/m e 891 DPM.' },
             '2025': { solo: 'Esmeralda 3 8 LP', flex: 'Esmeralda 2 81 LP', score: 5208, wr: 'Temporada regular', note: 'Manteve Esmeralda sólido em ambas as filas.' },
             '2024': { solo: 'Diamante 2 3 LP (S1)', flex: 'Diamante 3 96 LP (S1)', score: 6303, wr: 'S1 D2 • S2 D4 • S3 E3', note: 'Consolidado 2024: Pico anual de Diamante 2 na SoloQ e Diamante 3 na Flex.' },
             '2023': { solo: 'Esmeralda 2 36 LP (S2)', flex: 'Esmeralda 1 0 LP (S2)', score: 5336, wr: 'S1 Ouro 2 • S2 Esmeralda 2', note: 'Deu o salto do Ouro/Platina para o Esmeralda alto em 2023.' },
@@ -767,30 +768,30 @@
           }
         },
         {
-          rank: 2, tier: 'S', score: 89.2, name: 'Pedro (Bruterake)', riotId: 'Bruterake#br1',
-          role: 'Selva (67%) / Suporte (29%)',
-          currentElo: 'Diamante 4 26 LP (SoloQ) • Esmeralda 1 66 LP (Flex)',
-          peakElo: 'Diamante 3 (SoloQ) • Diamante 2 89 LP (Flex) • Top 4.32% BR',
-          winrate: '60% Geral (54% SoloQ / 66% Flex em 96 jogos)',
-          kda: '4.12:1 (51% KP — 1º do grupo)',
-          dpmGpm: '675 DPM • 5.5 CS/m (1.60 Dano/Ouro na JG/Supp)',
-          visionChallenges: '1.60 VSPM (1º do grupo) • 12.515 pts Challenges (Master Fighter 0.1%)',
-          signature: 'Rek\'Sai, Hecarim (64% WR), Thresh (63% WR), Zyra (100% WR), Lillia (100% WR)',
-          summary: 'Maior eficiência cirúrgica do grupo: maior Winrate geral da temporada (60%), maior KDA (4.12), maior Participação em Abates (51%) e o maior Controle de Visão disparado (1.60 VSPM), mantendo Plat/Esmeralda/Diamante desde a S6.',
+          rank: 2, tier: 'S', score: 91.0, name: 'Pedro (Bruterake)', riotId: 'Bruterake#br1',
+          role: 'Selva (59%) / Suporte (28%)',
+          currentElo: 'Diamante 3 45 LP (SoloQ) • Esmeralda 1 34 LP (Flex)',
+          peakElo: 'Diamante 3 45 LP (SoloQ) • Diamante 2 89 LP (Flex)',
+          winrate: '58% (55% SoloQ / 63% Flex • 118 jogos)',
+          kda: '3.79:1 (49% KP)',
+          dpmGpm: '651 DPM • 5.6 CS/m • 416 GPM',
+          visionChallenges: '1.60 VSPM (1º) • 5.55M Maestria • 12.515 Challenges',
+          signature: 'Amumu (144k), Darius (114k), Rek\'Sai (109k), Hecarim, Thresh',
+          summary: 'Maior eficiência do grupo: lidera em Winrate (58%), KDA (3.79), KP% (49%) e Visão (1.60 VSPM), fechando 2026 no Diamante 3 (Top 3.18% BR) com consistência desde a S6.',
           avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/RekSai.png',
           s2026: {
-            score: 89.5, tier: 'S',
-            elo: 'Diamante 4 26 LP (SoloQ) • Esmeralda 1 66 LP (Flex)',
-            peak: 'Diamante 4 26 LP na S2026 (Top 4.32% BR)',
-            winrate: '60% Geral (54% SoloQ / 66% Flex • 96 jogos S2026)',
-            kda: '4.12:1 (51% KP — 1º do grupo na S2026)',
-            dpmGpm: '675 DPM • 5.5 CS/m (1.60 Dano/Ouro na JG/Supp)',
-            visionPool: '1.60 VSPM (1º do grupo) • 33 campeões na S2026',
-            signature: 'Rek\'Sai (12j), Hecarim (11j, 64% WR), Thresh (8j, 63% WR), Zyra (4j, 100% WR)',
-            summary: 'Maior eficiência cirúrgica da Temporada 2026: lidera o grupo em Winrate (60%), KDA (4.12), KP% (51%) e controle de visão (1.60 VSPM).'
+            score: 91.5, tier: 'S',
+            elo: 'Diamante 3 45 LP (SoloQ) • Esmeralda 1 34 LP (Flex)',
+            peak: 'Diamante 3 45 LP (Top 3.18% BR)',
+            winrate: '58% (55% SoloQ / 63% Flex • 118 jogos)',
+            kda: '3.79:1 (49% KP • 6.0 OP Score)',
+            dpmGpm: '651 DPM • 5.6 CS/m • 416 GPM',
+            visionPool: '1.60 VSPM (1º) • 43 campeões',
+            signature: 'Rek\'Sai (12j, 50%), Hecarim (11j, 64%), Senna (11j, 55%), Thresh (8j, 63%)',
+            summary: 'Terminou como #2 em elo (Diamante 3 45 LP) e líder geral de eficiência: melhor Winrate (58%), KDA (3.79), Visão (1.60 VSPM) e KP% (49% emp.).'
           },
           yearly: {
-            '2026': { solo: 'Diamante 4 26 LP', flex: 'Esmeralda 1 66 LP', score: 6126, wr: '60% Geral (96 jogos)', note: '60% WR, 4.12 KDA e 1.60 VSPM — maior eficiência do grupo.' },
+            '2026': { solo: 'Diamante 3 45 LP', flex: 'Esmeralda 1 34 LP (Pico 66 LP)', score: 6245, wr: '58% (118 jogos)', note: 'Top 3.18% BR no Diamante 3 com 58% WR, 3.79 KDA e 1.60 VSPM.' },
             '2025': { solo: 'Esmeralda 2 64 LP', flex: 'Platina 2 77 LP', score: 5364, wr: 'Temporada regular', note: 'Top 2 do grupo em 2025 no Esmeralda 2.' },
             '2024': { solo: 'Esmeralda 1 50 LP (S1)', flex: 'Diamante 4 0 LP (S1)', score: 5450, wr: 'S1 E1 • S2 E2 • S3 E4', note: 'Consolidado 2024: Esmeralda 1 na SoloQ e Diamante 4 na Flex.' },
             '2023': { solo: 'Diamante 3 35 LP (S2)', flex: 'Diamante 2 89 LP (S2)', score: 6235, wr: 'S1 D4 • S2 D3', note: 'Melhor ano de pico: Diamante 3 SoloQ e Diamante 2 (89 LP) na Flex.' },
@@ -804,30 +805,30 @@
           }
         },
         {
-          rank: 3, tier: 'A+', score: 85.8, name: 'Felipe', riotId: 'DIPSI#1337',
-          role: 'Mid (57%) / Top (15%) / ADC (13%)',
-          currentElo: 'Diamante 4 93 LP (SoloQ) • Platina 3 89 LP (Flex)',
-          peakElo: 'Diamante 3 14 LP (Top 3.52% BR • Diamante desde S2022)',
-          winrate: '56% Geral (246 jogos S2026)',
-          kda: '1.85:1 (43% KP)',
-          dpmGpm: '791 DPM • 6.5 CS/m (1.90 Dano/Ouro)',
-          visionChallenges: '1.20 VSPM • 15.160 pts Challenges (Diamond I - Top 3.9%)',
-          signature: 'Ahri (70% WR em 46 jogos • 647k pts), Ambessa (71% WR), Riven (219k)',
-          summary: 'Consistência histórica no Diamante, maior versatilidade de campeões do grupo (84 campeões jogados na S2026) e uma Ahri de 70% WR. Só fica atrás pelo alto número de mortes por jogo (7.7).',
+          rank: 3, tier: 'A+', score: 86.0, name: 'Felipe', riotId: 'GYNPSI#1337',
+          role: 'Mid (55%) / Top (15%) / ADC (14%)',
+          currentElo: 'Diamante 4 99 LP (SoloQ) • Platina 3 14 LP (Flex)',
+          peakElo: 'Diamante 3 14 LP (Top 3.54% BR • Diamante desde S12)',
+          winrate: '54% (293 jogos em 2026)',
+          kda: '1.80:1 (43% KP)',
+          dpmGpm: '787 DPM • 6.5 CS/m • 416 GPM',
+          visionChallenges: '1.20 VSPM • 5.21M Maestria • 15.160 Challenges',
+          signature: 'Ahri (652k), Riven (220k), Ezreal (142k), Zed (127k)',
+          summary: 'Diamante consistente desde 2022, maior variedade de campeões do grupo (92 na S16) e Ahri dominante (63% WR). Fica atrás no topo pelo alto índice de mortes (7.9/jogo).',
           avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Ahri.png',
           s2026: {
-            score: 87.5, tier: 'A+',
-            elo: 'Diamante 4 93 LP (SoloQ) • Platina 3 89 LP (Flex)',
-            peak: 'Diamante 3 14 LP na S2026 (Top 3.52% BR)',
-            winrate: '56% Geral (246 jogos na S2026)',
-            kda: '1.85:1 (43% KP)',
-            dpmGpm: '791 DPM • 6.5 CS/m (1.90 Dano/Ouro)',
-            visionPool: '1.20 VSPM • 84 campeões na S2026 (maior pool)',
-            signature: 'Ahri (46j, 70% WR), Ambessa (7j, 71% WR), Riven (6j, 67% WR)',
-            summary: 'Segundo maior pico de elo em 2026 (Diamante 3 14 LP), maior pool de campeões da season (84) e uma Ahri de 70% WR. Fica logo atrás do 2º lugar pelo KDA baixo (7.7 mortes/jogo).'
+            score: 86.5, tier: 'A+',
+            elo: 'Diamante 4 99 LP (SoloQ) • Platina 3 14 LP (Flex)',
+            peak: 'Diamante 3 14 LP (Top 3.54% BR)',
+            winrate: '54% (293 jogos • 145h)',
+            kda: '1.80:1 (43% KP • 4.6 OP Score)',
+            dpmGpm: '787 DPM • 6.5 CS/m • 416 GPM',
+            visionPool: '1.20 VSPM • 92 campeões (1º do grupo)',
+            signature: 'Ahri (52j, 63%), Ezreal (12j, 42%), Ambessa (8j, 75%), LeBlanc (7j, 57%)',
+            summary: 'Bateu Diamante 3, terminou a 1 LP de voltar (D4 99 LP) e liderou em variedade com 92 campeões. As 7.9 mortes/jogo seguraram a nota.'
           },
           yearly: {
-            '2026': { solo: 'Diamante 4 93 LP (Pico D3 14 LP)', flex: 'Platina 3 89 LP', score: 6214, wr: '56% (246 jogos)', note: 'Top 3.52% BR na SoloQ com 70% WR de Ahri.' },
+            '2026': { solo: 'Diamante 4 99 LP (Pico D3 14 LP)', flex: 'Platina 3 14 LP (Pico P3 89 LP)', score: 6214, wr: '54% (293 jogos)', note: 'Top 3.54% BR, 92 campeões jogados e Ahri com 63% WR.' },
             '2025': { solo: 'Platina 3 7 LP', flex: 'Ouro 2 94 LP', score: 4207, wr: 'Temporada regular', note: 'Ano mais tranquilo no Platina 3.' },
             '2024': { solo: 'Diamante 4 35 LP (S1)', flex: 'Esmeralda 4 68 LP (S1)', score: 6135, wr: 'S1 D4 • S2 E3 • S3 P3', note: 'Consolidado 2024: Bateu Diamante 4 no S1.' },
             '2023': { solo: 'Diamante 4 61 LP (S2)', flex: 'Platina 1 20 LP (S2)', score: 6161, wr: 'S1 D4 58 LP • S2 D4 61 LP', note: 'Manteve Diamante nos dois splits de 2023.' },
@@ -840,10 +841,10 @@
         },
         {
           rank: 4, tier: 'A', score: 78.4, name: 'Luiz Henrique', riotId: 'Completa Pra Mim#2012',
-          role: 'ADC / Mid (Semi-aposentado em S2026)',
-          currentElo: 'Sem fila S2026 (Esmeralda 4 em S2025)',
-          peakElo: 'Diamante 4 96 LP (SoloQ S24) • 2x Diamante 2 (Flex S23/S24)',
-          winrate: 'Histórico multi-season Platina Alto / Diamante (S6–S2025)',
+          role: 'ADC / Mid (Inativo em 2026)',
+          currentElo: 'Sem fila em 2026 (Esmeralda 4 em S15)',
+          peakElo: 'Diamante 4 96 LP (SoloQ S14) • 2x Diamante 2 (Flex S13/S14)',
+          winrate: 'Histórico Platina Alto / Diamante (S6–S15)',
           kda: 'Carregador mecânico (8 Pentakills registrados)',
           dpmGpm: '268x DPS Threat (>1800 DPM — GrandMaster)',
           visionChallenges: '9.405 pts Challenges (Lightning Round Top 0.1%)',
@@ -862,11 +863,47 @@
           }
         },
         {
-          rank: 5, tier: 'B+', score: 75.0, name: 'Gabriel', riotId: 'vou sentir sdds #EUW',
+          rank: 5, tier: 'B+', score: 77.0, name: 'Marcos Henrique', riotId: 'Bjay#bjay1',
+          role: 'Mid (55%) / Selva (37%) / Top (7%)',
+          currentElo: 'Esmeralda 4 60 LP (SoloQ) • Platina 1 93 LP (Flex)',
+          peakElo: 'Esmeralda 1 9 LP (SoloQ S16) • Esmeralda 4 81 LP (Flex)',
+          winrate: '51% (806 jogos em 2026 • 413h)',
+          kda: '2.41:1 (42% KP)',
+          dpmGpm: '830 DPM • 5.8 CS/m • 410 GPM',
+          visionChallenges: '1.10 VSPM • 5.25M Maestria • 16.580 Challenges (1º)',
+          signature: 'Jayce (649k), Fiddlesticks (486k), Diana (424k), Malphite (391k)',
+          summary: 'Maior salto do grupo em 2026: saiu do Ouro histórico para pico de Esmeralda 1 em 806 jogos, somando 5,25M de maestria e o #1 em Challenges (16.580 pts).',
+          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Diana.png',
+          s2026: {
+            score: 79.5, tier: 'A-',
+            elo: 'Esmeralda 4 60 LP (SoloQ) • Platina 1 93 LP (Flex)',
+            peak: 'Esmeralda 1 9 LP (Top 15.03% BR)',
+            winrate: '51% (806 jogos • 413h — 1º em volume)',
+            kda: '2.41:1 (42% KP • 5.2 OP Score)',
+            dpmGpm: '830 DPM • 5.8 CS/m • 410 GPM',
+            visionPool: '1.10 VSPM • 58 campeões (90% Magos)',
+            signature: 'Diana (351j, 55%), Fiddlesticks (148j, 54%), Gragas (121j, 49%), Jayce (29j, 55%)',
+            summary: 'Maior evolução e volume do ano (806 jogos / 413h): saltou até Esmeralda 1 carregando de Diana (351j, 55% WR) e Fiddlesticks (148j, 54% WR).'
+          },
+          yearly: {
+            '2026': { solo: 'Esmeralda 4 60 LP (Pico E1 9 LP)', flex: 'Platina 1 93 LP (Pico E4 81 LP)', score: 5409, wr: '51% (806 jogos)', note: 'Salto histórico até Esmeralda 1 com 806 jogos e 830 DPM.' },
+            '2025': { solo: 'Ouro 2 20 LP', flex: 'Platina 3 64 LP', score: 3960, wr: 'Temporada regular', note: 'Começou a subir forte na Flex (Platina 3).' },
+            '2024': { solo: 'Ouro 4 8 LP (S2)', flex: 'Platina 3 0 LP (S1)', score: 3820, wr: 'S1 Prata 1 • S2 Ouro 4 • S3 Prata 4', note: 'Consolidado 2024: Pico Ouro 4 na SoloQ e Platina 3 na Flex.' },
+            '2023': { solo: 'Ouro 4 30 LP (S1)', flex: 'Ouro 1 0 LP (S2)', score: 3130, wr: 'S1 Ouro 4 • S2 Prata 1', note: 'Alternou entre Prata 1 e Ouro.' },
+            '2022': { solo: 'Prata 1 22 LP', flex: '—', score: 2422, wr: 'SoloQ', note: 'Quase Ouro na S2022.' },
+            '2021': { solo: 'Ouro 2 9 LP', flex: '—', score: 3309, wr: 'SoloQ', note: 'Bom ano no Ouro 2.' },
+            '2020': { solo: 'Ouro 3 44 LP', flex: '—', score: 3244, wr: 'SoloQ', note: 'Ouro 3.' },
+            '2019': { solo: 'Ouro 1 0 LP', flex: '—', score: 3400, wr: 'SoloQ (S9)', note: 'Pico antigo no Ouro 1 na S9.' },
+            '2018': { solo: 'Prata 2 72 LP', flex: '—', score: 2372, wr: 'SoloQ (S8)', note: 'Prata 2.' },
+            '2017': { solo: 'Prata 4 59 LP', flex: '—', score: 2159, wr: 'SoloQ (S7)', note: 'Prata 4.' }
+          }
+        },
+        {
+          rank: 6, tier: 'B+', score: 75.0, name: 'Gabriel', riotId: 'vou sentir sdds #EUW',
           role: 'Top Laner / Suporte (Aposentado • Europa)',
           currentElo: 'Inativo (Servidor EUW)',
-          peakElo: 'Diamante 3 19 LP (Season 9) • 3x Platina 1 (S6, S2020, S2021)',
-          winrate: 'Consistência alta na era clássica (S6 a S2021)',
+          peakElo: 'Diamante 3 19 LP (S9) • 3x Platina 1 (S6, S10, S11)',
+          winrate: 'Consistência alta na era clássica (S6 a S11)',
           kda: 'Top Laner sólido de macro e side lane',
           dpmGpm: 'Domínio de campeões de alta exigência mecânica (GP/Yasuo/Bardo)',
           visionChallenges: 'Master Fighter Legacy (1.7%) & Master Yourself (2.8%)',
@@ -883,96 +920,60 @@
           }
         },
         {
-          rank: 6, tier: 'B+', score: 73.8, name: 'Marcos Henrique', riotId: 'Bjay#bjay1',
-          role: 'Mid (67%) / Selva (23%) / Top (9%)',
-          currentElo: 'Platina 4 82 LP (SoloQ) • Esmeralda 4 81 LP (Flex)',
-          peakElo: 'Platina 1 1 LP (SoloQ S26) • Esmeralda 4 81 LP (Flex S26)',
-          winrate: '51% Geral (55% Flex • 549 jogos S2026 • 70% WR últimos 20j)',
-          kda: '2.32:1 (41% KP • 22% Dano do Time)',
-          dpmGpm: '858 DPM (3º maior) • 5.7 CS/m (2.13 Dano/Ouro)',
-          visionChallenges: '1.00 VSPM • 16.580 pts Challenges (1º do grupo — 5x Diamond I)',
-          signature: 'Diana (251j 55% WR • 306k), Jayce (60% WR • 645k), Fiddlesticks (#12.241 • 356k), Malphite (384k)',
-          summary: 'Maior evolução da S2026 (saltou do Ouro histórico para Platina 1 na SoloQ e Esmeralda 4 81 LP na Flex). É o #1 do grupo em pontos de Challenges (16.580 pts), tem quase 5 milhões de maestria total e entrega 858 DPM.',
-          avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Diana.png',
-          s2026: {
-            score: 75.5, tier: 'B+',
-            elo: 'Platina 4 82 LP (SoloQ) • Esmeralda 4 81 LP (Flex)',
-            peak: 'Platina 1 1 LP (SoloQ) • Esmeralda 4 81 LP (Flex S2026)',
-            winrate: '51% Geral (55% Flex • 549 jogos S2026 • 70% últimos 20j)',
-            kda: '2.32:1 (41% KP • 22% Dano do Time)',
-            dpmGpm: '858 DPM (3º maior) • 5.7 CS/m (2.13 Dano/Ouro)',
-            visionPool: '1.00 VSPM • 42 campeões na S2026',
-            signature: 'Diana (251j, 55% WR), Gragas (109j, 50% WR), Malphite (40j, 53% WR), Jayce (25j, 60% WR)',
-            summary: 'Temporada forte em 2026 com 549 partidas, pico Esmeralda 4 81 LP na Flex e Platina 1 na SoloQ, além de 858 DPM e 55% WR em 251 jogos de Diana.'
-          },
-          yearly: {
-            '2026': { solo: 'Platina 4 82 LP (Pico P1 1 LP)', flex: 'Esmeralda 4 81 LP', score: 4862, wr: '51% (549 jogos • 70% últimos 20j)', note: 'Pico Esmeralda 4 na Flex e Platina 1 na SoloQ; 858 DPM em 549 jogos.' },
-            '2025': { solo: 'Ouro 2 20 LP', flex: 'Platina 3 64 LP', score: 3960, wr: 'Temporada regular', note: 'Começou a subir forte na Flex (Platina 3).' },
-            '2024': { solo: 'Ouro 4 8 LP (S2)', flex: 'Platina 3 0 LP (S1)', score: 3820, wr: 'S1 Prata 1 • S2 Ouro 4 • S3 Prata 4', note: 'Consolidado 2024: Pico Ouro 4 na SoloQ e Platina 3 na Flex.' },
-            '2023': { solo: 'Ouro 4 30 LP (S1)', flex: 'Ouro 1 0 LP (S2)', score: 3130, wr: 'S1 Ouro 4 • S2 Prata 1', note: 'Alternou entre Prata 1 e Ouro.' },
-            '2022': { solo: 'Prata 1 22 LP', flex: '—', score: 2422, wr: 'SoloQ', note: 'Quase Ouro na S2022.' },
-            '2021': { solo: 'Ouro 2 9 LP', flex: '—', score: 3309, wr: 'SoloQ', note: 'Bom ano no Ouro 2.' },
-            '2020': { solo: 'Ouro 3 44 LP', flex: '—', score: 3244, wr: 'SoloQ', note: 'Ouro 3.' },
-            '2019': { solo: 'Ouro 1 0 LP', flex: '—', score: 3400, wr: 'SoloQ (S9)', note: 'Pico antigo no Ouro 1 na S9.' },
-            '2018': { solo: 'Prata 2 72 LP', flex: '—', score: 2372, wr: 'SoloQ (S8)', note: 'Prata 2.' },
-            '2017': { solo: 'Prata 4 59 LP', flex: '—', score: 2159, wr: 'SoloQ (S7)', note: 'Prata 4.' }
-          }
-        },
-        {
           rank: 7, tier: 'B+', score: 72.5, name: 'Kaic', riotId: 'Gaick2001#br1',
-          role: 'Top (64%) / ADC (20%) / Selva (14%)',
-          currentElo: 'Platina 3 68 LP (SoloQ) • Ouro 3 65 LP (Flex)',
-          peakElo: 'Esmeralda 4 19 LP (Top 26.6% BR)',
-          winrate: '50% Geral (512 jogos na S2026)',
-          kda: '1.78:1 (39% KP — foco em Splitpush)',
-          dpmGpm: '823 DPM • 6.1 CS/m (1.98 Dano/Ouro)',
-          visionChallenges: '0.6 VSPM • 15.995 pts Challenges (Diamond I - Top 3.9%)',
-          signature: 'Sett (63% WR em 82 jogos • 361k), Volibear (212k), Mordekaiser (63% WR)',
-          summary: 'Grande grinder da temporada (512 partidas). Apesar do KDA/KP mais baixos pelo estilo de splitpush no Top, causa 823 DPM e tem quase 16 mil pontos de Desafios (Top Diff 0.2%).',
+          role: 'Top (64%) / ADC (17%) / Selva (16%)',
+          currentElo: 'Platina 3 83 LP (SoloQ) • Ouro 2 52 LP (Flex)',
+          peakElo: 'Esmeralda 4 19 LP (Top 26.27% BR)',
+          winrate: '50% (635 jogos em 2026)',
+          kda: '1.83:1 (39% KP)',
+          dpmGpm: '822 DPM • 6.1 CS/m • 416 GPM',
+          visionChallenges: '0.70 VSPM • 5.07M Maestria • 15.995 Challenges',
+          signature: 'Sett (365k), Volibear (229k), Mordekaiser (213k), Kayn (202k)',
+          summary: 'Grinder pesado (635 jogos / 323h em 2026) com pico Esmeralda 4, 822 DPM e quase 16 mil pontos de Challenges. Brilha de Sett e Mordekaiser no Top.',
           avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Sett.png',
           s2026: {
             score: 71.0, tier: 'B',
-            elo: 'Platina 3 68 LP (SoloQ) • Ouro 3 65 LP (Flex)',
-            peak: 'Esmeralda 4 19 LP na S2026 (Top 26.61% BR)',
-            winrate: '50% Geral (512 jogos na S2026)',
-            kda: '1.78:1 (39% KP — foco em Splitpush)',
-            dpmGpm: '823 DPM • 6.1 CS/m (1.98 Dano/Ouro)',
-            visionPool: '0.60 VSPM • 53 campeões na S2026',
-            signature: 'Sett (82j, 63% WR), Volibear (49% WR), Mordekaiser (63% WR)',
-            summary: 'Alto volume em 2026 (512 jogos), bateu Esmeralda 4 na SoloQ e brilha com 63% WR de Sett e Mordekaiser. Perde pontos na season pela visão baixa (0.60 VSPM) e KDA/KP menores.'
+            elo: 'Platina 3 83 LP (SoloQ) • Ouro 2 52 LP (Flex)',
+            peak: 'Esmeralda 4 19 LP (Top 26.27% BR)',
+            winrate: '50% (635 jogos • 323h)',
+            kda: '1.83:1 (39% KP • 4.7 OP Score)',
+            dpmGpm: '822 DPM • 6.1 CS/m • 416 GPM',
+            visionPool: '0.70 VSPM • 62 campeões',
+            signature: 'Sett (85j, 61%), Volibear (82j, 50%), Mordekaiser (34j, 65%), Ekko (28j, 21%)',
+            summary: '2º em horas jogadas (323h), bateu Esmeralda 4 e amassou de Mordekaiser (65% WR) e Sett (61% WR). Menor visão do grupo (0.70) e o Ekko de 21% WR pesaram.'
           },
           yearly: {
-            '2026': { solo: 'Platina 3 68 LP (Pico Esmeralda 4 19 LP)', flex: 'Ouro 3 65 LP', score: 5119, wr: '50% (512 jogos)', note: 'Maior grinder do grupo; bateu Esmeralda 4 na SoloQ em 2026.' },
+            '2026': { solo: 'Platina 3 83 LP (Pico E4 19 LP)', flex: 'Ouro 2 52 LP (Pico 70 LP)', score: 5119, wr: '50% (635 jogos)', note: 'Bateu Esmeralda 4 com 635 jogos e 822 DPM.' },
             '2025': { solo: 'Platina 2 47 LP', flex: 'Prata 3 83 LP', score: 4347, wr: 'Temporada regular', note: 'Platina 2 na SoloQ.' },
             '2024': { solo: 'Platina 2 75 LP (S3)', flex: 'Prata 2 77 LP (S1)', score: 4375, wr: 'S1 O1 • S2 P3 • S3 P2', note: 'Consolidado 2024: Subiu de Ouro 1 até Platina 2.' },
             '2023': { solo: 'Platina 3 0 LP (S2)', flex: 'Bronze 1 70 LP (S2)', score: 4200, wr: 'S2 Platina 3', note: 'Platina 3 na SoloQ (histórico anterior recolhido no OP.GG).' }
           }
         },
         {
-          rank: 8, tier: 'B', score: 69.0, name: 'Heitor', riotId: 'Aupaka#2756',
-          role: 'Flex Total: ADC (32%) / Top (28%) / Mid (26%) / JG (11%)',
-          currentElo: 'Platina 3 38 LP (Flex) • Sem fila SoloQ S2026',
-          peakElo: 'Platina 3 73 LP (Flex S26) • Platina 4 47 LP (SoloQ S23)',
-          winrate: '53% Geral (81 jogos S2026)',
-          kda: '2.98:1 (49% KP)',
-          dpmGpm: '960 DPM (1º do grupo em dano bruto) • 6.0 CS/m (2.17 Dano/Ouro)',
-          visionChallenges: '0.7 VSPM • 10.310 pts Challenges (29 Pentakills ARAM — GM 0.4%)',
-          signature: 'Ambessa (57% WR), Jinx (80% WR), Xin Zhao (1.347 DPM), Naafiri (75% WR)',
-          summary: 'Coringa capaz de jogar nas 4 rotas carregadoras entregando o maior DPM bruto do grupo (960 DPM) e 29 Pentakills registrados em desafios.',
+          rank: 8, tier: 'B', score: 69.5, name: 'Heitor', riotId: 'Aupaka#2756',
+          role: 'ADC (32%) / Top (28%) / Mid (26%) / JG (11%)',
+          currentElo: 'Platina 3 38 LP (Flex) • Sem SoloQ',
+          peakElo: 'Platina 3 73 LP (Flex) • Platina 4 47 LP (SoloQ S13)',
+          winrate: '53% (81 jogos em 2026)',
+          kda: '2.98:1 (49% KP • 6.1 OP Score)',
+          dpmGpm: '960 DPM (1º) • 6.0 CS/m • 442 GPM',
+          visionChallenges: '0.70 VSPM • 3.23M Maestria (173/173) • 10.310 Challenges',
+          signature: 'Yasuo (87k), Vladimir (83k), Miss Fortune (67k), Twitch (66k)',
+          summary: 'Coringa em 4 rotas e único do grupo com maestria em todos os 173 campeões. Entrega o maior DPM bruto (960) e o melhor OP Score (6.1) com 2 Pentakills em 81 jogos.',
           avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Jinx.png',
           s2026: {
-            score: 68.5, tier: 'B',
-            elo: 'Platina 3 38 LP (Flex) • Sem SoloQ em S2026',
-            peak: 'Platina 3 73 LP (Flex S2026)',
-            winrate: '53% Geral (81 jogos na S2026)',
-            kda: '2.98:1 (49% KP)',
-            dpmGpm: '960 DPM (1º bruto S2026) • 6.0 CS/m (2.17 Dano/Ouro)',
-            visionPool: '0.70 VSPM • 4 rotas jogadas na S2026 (ADC/Top/Mid/JG)',
-            signature: 'Ambessa (57% WR), Jinx (80% WR), Xin Zhao (60% WR), Naafiri (75% WR)',
-            summary: 'Maior dano por minuto da S2026 (960 DPM) com ótimo KDA (2.98) e flexibilidade em 4 rotas na Flex. Só não sobe mais no ranking anual por não ter jogado Solo/Duo em 2026.'
+            score: 69.5, tier: 'B',
+            elo: 'Sem SoloQ • Platina 3 38 LP (Flex)',
+            peak: 'Platina 3 73 LP (Flex)',
+            winrate: '53% (81 jogos • 44h)',
+            kda: '2.98:1 (49% KP • 6.1 OP Score — 1º)',
+            dpmGpm: '960 DPM (1º) • 6.0 CS/m • 442 GPM',
+            visionPool: '0.70 VSPM • 46 campeões • 2 Pentakills',
+            signature: 'Ambessa (7j, 57%), Jinx (5j, 80%), Xin Zhao (5j, 60%), Naafiri (4j, 75%)',
+            summary: 'Líder em DPM (960), participação de dano (24.4%), OP Score (6.1), abates/jogo (9.5) e 2 Pentakills em só 81 partidas. Só não sobe mais por não jogar SoloQ.'
           },
           yearly: {
-            '2026': { solo: 'Sem classificação', flex: 'Platina 3 38 LP (Pico P3 73 LP)', score: 4018, wr: '53% (81 jogos)', note: 'Maior DPM do grupo na Flex (960 DPM).' },
+            '2026': { solo: 'Sem classificação', flex: 'Platina 3 38 LP (Pico 73 LP)', score: 4018, wr: '53% (81 jogos)', note: 'Líder em DPM (960), OP Score (6.1) e 2 Pentas na Flex.' },
             '2025': { solo: 'Sem classificação', flex: 'Ouro 4 84 LP', score: 2990, wr: 'Flex apenas', note: 'Jogou apenas Flex no Ouro 4.' },
             '2024': { solo: 'Prata 1 27 LP (S3)', flex: 'Platina 4 3 LP (S1)', score: 3860, wr: 'S1 P4 Flex • S3 Prata 1 SoloQ', note: 'Consolidado 2024: Platina 4 na Flex e Prata 1 na SoloQ.' },
             '2023': { solo: 'Platina 4 47 LP (S2)', flex: 'Platina 3 0 LP (S2)', score: 4147, wr: 'S1 O3 • S2 P4', note: 'Pico histórico de SoloQ no Platina 4.' },
@@ -984,30 +985,30 @@
           }
         },
         {
-          rank: 9, tier: 'C+', score: 62.5, name: 'Luiz Gustavo', riotId: 'Gügu#BR1',
-          role: 'ADC (68%) / Suporte (17%) / Top (12%)',
+          rank: 9, tier: 'C+', score: 62.0, name: 'Luiz Gustavo', riotId: 'Gügu#BR1',
+          role: 'ADC (67%) / Suporte (17%) / Top (12%)',
           currentElo: 'Ouro 3 53 LP (SoloQ) • Platina 4 0 LP (Flex)',
           peakElo: 'Ouro 2 36 LP (SoloQ) • Platina 4 11 LP (Flex)',
-          winrate: '50% Geral (46% SoloQ / 55% Flex em 170 jogos)',
+          winrate: '49% (46% SoloQ / 53% Flex • 174 jogos)',
           kda: '2.05:1 (46% KP)',
-          dpmGpm: '658 DPM • 5.2 CS/m (1.65 Dano/Ouro)',
-          visionChallenges: '1.10 VSPM • 13.370 pts Challenges (Bot Diff 0.6% / Alcove Master)',
-          signature: 'Aphelios (182k), Miss Fortune (70% WR), Braum (78% WR), Jinx (83% WR)',
-          summary: 'Bom controle de visão (1.10 VSPM) e ótimo desempenho de Braum/MF na Flex, mas perde consistência na SoloQ pelo alto número de mortes (7.8/jogo) jogando de Varus e Aphelios.',
+          dpmGpm: '657 DPM • 5.2 CS/m • 399 GPM',
+          visionChallenges: '1.10 VSPM • 5.08M Maestria • 13.370 Challenges',
+          signature: 'Aphelios (183k), Gragas (165k), Miss Fortune (152k), Draven (116k)',
+          summary: 'Boa visão (1.10 VSPM), 2º em assistências (10.1/jogo) e excelente de Braum/MF na Flex, mas perde consistência na SoloQ pelas mortes altas (7.9/jogo).',
           avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Aphelios.png',
           s2026: {
-            score: 61.5, tier: 'C+',
+            score: 61.0, tier: 'C+',
             elo: 'Ouro 3 53 LP (SoloQ) • Platina 4 0 LP (Flex)',
-            peak: 'Ouro 2 36 LP (SoloQ) • Platina 4 11 LP (Flex S2026)',
-            winrate: '50% Geral (46% SoloQ / 55% Flex • 170 jogos S2026)',
-            kda: '2.05:1 (46% KP)',
-            dpmGpm: '658 DPM • 5.2 CS/m (1.65 Dano/Ouro)',
-            visionPool: '1.10 VSPM • 39 campeões na S2026',
-            signature: 'Varus (62j, 47% WR), Miss Fortune (70% WR), Braum (78% WR), Jinx (83% WR)',
-            summary: 'Bom controle de visão em 2026 (1.10 VSPM) e ótimos números de MF, Jinx e Braum na Flex (Platina 4), mas o 46% WR e a média alta de mortes na SoloQ seguram a nota.'
+            peak: 'Ouro 2 36 LP (SoloQ) • Platina 4 11 LP (Flex)',
+            winrate: '49% (46% SoloQ / 53% Flex • 174 jogos)',
+            kda: '2.05:1 (46% KP • 4.8 OP Score)',
+            dpmGpm: '657 DPM • 5.2 CS/m • 399 GPM',
+            visionPool: '1.10 VSPM • 39 campeões',
+            signature: 'Varus (64j, 47%), Aphelios (12j, 50%), Miss Fortune (10j, 70%), Braum (9j, 78%)',
+            summary: 'Platina 4 na Flex com ótimos números de MF (70%) e Braum (78%), mas 46% WR e 7.9 mortes/jogo na SoloQ seguraram a campanha.'
           },
           yearly: {
-            '2026': { solo: 'Ouro 3 53 LP (Pico O2 36 LP)', flex: 'Platina 4 0 LP (Pico P4 11 LP)', score: 3336, wr: '50% (170 jogos)', note: '55% WR na Flex (Platina 4) e 46% na SoloQ (Ouro 3).' },
+            '2026': { solo: 'Ouro 3 53 LP (Pico O2 36 LP)', flex: 'Platina 4 0 LP (Pico 11 LP)', score: 3336, wr: '49% (174 jogos)', note: 'Platina 4 na Flex e Ouro 3 na SoloQ.' },
             '2025': { solo: 'Sem classificação', flex: 'Prata 4 66 LP', score: 2030, wr: 'Flex apenas', note: 'Prata 4 na Flex.' },
             '2024': { solo: 'Prata 1 45 LP (S2)', flex: 'Ouro 4 1 LP (S1/S2)', score: 2915, wr: 'S1/S2 Prata 1 • S3 Prata 3', note: 'Consolidado 2024: Prata 1 SoloQ e Ouro 4 na Flex.' },
             '2023': { solo: 'Ouro 3 60 LP (S2)', flex: 'Prata 3 38 LP (S2)', score: 3260, wr: 'S1 O3 29 LP • S2 O3 60 LP', note: 'Ouro 3 constante em 2023 (histórico anterior recolhido no OP.GG).' }
@@ -1015,9 +1016,9 @@
         },
         {
           rank: 10, tier: 'C', score: 54.0, name: 'Rafael Chehab', riotId: 'Pattati Pattata#br1',
-          role: 'ADC / Mid / Suporte (Inativo em S2026)',
-          currentElo: 'Inativo em S2025/S2026',
-          peakElo: 'Esmeralda 3 11 LP (SoloQ S24) • Platina 1 (Flex S24) • Platina 5 (S6)',
+          role: 'ADC / Mid / Suporte (Inativo em 2026)',
+          currentElo: 'Inativo em 2025/2026',
+          peakElo: 'Esmeralda 3 11 LP (SoloQ S14) • Platina 1 (Flex S14) • Platina 5 (S6)',
           winrate: 'Histórico consistente de evolução por esforço (Ouro → Esmeralda)',
           kda: 'Jogador versátil em múltiplas funções',
           dpmGpm: '43x DPS Threat no ARAM (Master)',
@@ -1036,10 +1037,10 @@
         },
         {
           rank: 11, tier: 'D+', score: 48.5, name: 'João Guilherme', riotId: 'Frank Ocean mp3#br1',
-          role: 'Top Laner Tanque (Inativo em S2026)',
-          currentElo: 'Inativo (Esmeralda 4 em S2025 com 25% WR)',
-          peakElo: 'Diamante 3 17 LP (S2024 S2) • Diamante 4 (Flex S24)',
-          winrate: '25% WR na última season jogada (3W 9L em S2025)',
+          role: 'Top Laner Tanque (Inativo em 2026)',
+          currentElo: 'Inativo (Esmeralda 4 em S15 com 25% WR)',
+          peakElo: 'Diamante 3 17 LP (S14 S2) • Diamante 4 (Flex S14)',
+          winrate: '25% WR na última season jogada (3W 9L em S15)',
           kda: '1.88:1 (Baixo impacto fora do meta de tanques)',
           dpmGpm: '6.4 CS/m (Foco em absorver pressão de Mundo/Tahm Kench)',
           visionChallenges: '9.720 pts Challenges (Top Diff 0.3% / Overwhelming Presence 1.8%)',
@@ -1057,29 +1058,29 @@
         },
         {
           rank: 12, tier: 'D', score: 44.0, name: 'Marcelo', riotId: 'Tatu Melado#br1',
-          role: 'Suporte / ADC / Selva',
-          currentElo: 'Prata 2 60 LP (Flex S2026) • Sem fila SoloQ',
-          peakElo: 'Ouro 3 37 LP (Season 9) • Prata 1 a 4 (S6 a S2024)',
-          winrate: '20% WR na S2026 (1W 4L)',
+          role: 'ADC (80%) / Selva (20%)',
+          currentElo: 'Prata 2 60 LP (Flex) • Sem SoloQ',
+          peakElo: 'Ouro 3 37 LP (S9) • Prata 1 a 4 (S6 a S14)',
+          winrate: '20% em 2026 (1V 4D)',
           kda: '1.80:1 (37% KP)',
-          dpmGpm: '5.9 CS/m',
+          dpmGpm: '718 DPM • 5.9 CS/m • 419 GPM',
           visionChallenges: '6.780 pts Challenges (Arena Champion 2.1% / Mythic Epic Steal)',
-          signature: 'Thresh (180k), Kayn (94k), Pyke (92k), Caitlyn (89k)',
-          summary: 'Mandou bem nos desafios de Arena (Arena Champion 2.1%) e de Thresh, mas no Summoner\'s Rift ranqueado possui o menor pico histórico (Ouro 3 na S9, Prata nas demais) e 20% WR atual.',
+          signature: 'Thresh (183k), Ezreal (116k), Blitzcrank (100k), Kayn (95k)',
+          summary: 'Mandou bem nos desafios de Arena (Arena Champion 2.1%) e de Thresh, mas no ranqueado possui o menor pico histórico (Ouro 3 na S9) e apenas 5 jogos em 2026.',
           avatar: 'https://ddragon.leagueoflegends.com/cdn/14.20.1/img/champion/Thresh.png',
           s2026: {
             score: 38.0, tier: 'D',
-            elo: 'Prata 2 60 LP (Flex) • Sem SoloQ em S2026',
-            peak: 'Prata 2 60 LP (Flex S2026)',
-            winrate: '20% Geral (1W 4L — 5 jogos na S2026)',
-            kda: '1.80:1 (37% KP)',
-            dpmGpm: '5.9 CS/m (amostra pequena de 5 jogos na S2026)',
-            visionPool: 'Amostra reduzida (5 jogos em S2026: Veigar, Kayn, Xayah, MF)',
-            signature: 'Veigar, Kayn, Xayah, Miss Fortune (5 partidas na S2026)',
-            summary: 'Jogou apenas 5 partidas ranqueadas de Flex até o momento em 2026 (1 vitória e 4 derrotas, Prata 2 60 LP), sem fila Solo/Duo registrada.'
+            elo: 'Sem SoloQ • Prata 2 60 LP (Flex)',
+            peak: 'Prata 2 60 LP (Flex)',
+            winrate: '20% (5 jogos • 1W 4L)',
+            kda: '1.80:1 (37% KP • 4.1 OP Score)',
+            dpmGpm: '718 DPM • 5.9 CS/m • 419 GPM',
+            visionPool: '1.30 VSPM • 4 campeões',
+            signature: 'Veigar (2j), Kayn (1j, 100%), Xayah (1j), Miss Fortune (1j)',
+            summary: 'Apenas 5 jogos de Flex na temporada (1V 4D, Prata 2), sem fila Solo/Duo.'
           },
           yearly: {
-            '2026': { solo: 'Sem fila SoloQ', flex: 'Prata 2 60 LP', score: 2210, wr: '20% (5 jogos)', note: '1W 4L na Flex S2026.' },
+            '2026': { solo: 'Sem fila SoloQ', flex: 'Prata 2 60 LP', score: 2210, wr: '20% (5 jogos)', note: '1V 4D na Flex.' },
             '2024': { solo: 'Prata 4 34 LP (S1)', flex: '—', score: 2134, wr: 'S1 Prata 4', note: 'Jogou apenas o S1 em 2024.' },
             '2022': { solo: 'Prata 1 0 LP', flex: '—', score: 2400, wr: 'SoloQ', note: 'Prata 1.' },
             '2020': { solo: 'Prata 1 55 LP', flex: '—', score: 2455, wr: 'SoloQ', note: 'Prata 1.' },
@@ -1093,23 +1094,23 @@
 
       // --- ABA 4: EXERCÍCIO ---
       running: [
-        { sport: 'Corrida', dist: '5 km', bestTime: '32:58', rarity: 8.5, status: 'unlocked', img: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&q=80' },
-        { sport: 'Corrida', dist: '10 km', bestTime: '01:31:28', rarity: 3.2, status: 'unlocked', img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=80' },
-        { sport: 'Corrida', dist: '15 km', bestTime: '--:--', rarity: 1.5, status: 'hunting', img: 'https://images.unsplash.com/photo-1502904550040-7534597429ae?w=600&q=80' },
-        { sport: 'Corrida', dist: '21 km (Meia)', bestTime: '--:--', rarity: 0.6, status: 'hunting', img: 'https://images.unsplash.com/photo-1513593771513-7b58b6c4af38?w=600&q=80' },
+        { sport: 'Corrida', dist: '5 km', bestTime: '32:58', rarity: 11.0, status: 'unlocked', img: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&q=80' },
+        { sport: 'Corrida', dist: '10 km', bestTime: '01:31:28', rarity: 4.0, status: 'unlocked', img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=80' },
+        { sport: 'Corrida', dist: '15 km', bestTime: '--:--', rarity: 1.6, status: 'hunting', img: 'https://images.unsplash.com/photo-1502904550040-7534597429ae?w=600&q=80' },
+        { sport: 'Corrida', dist: '21 km (Meia)', bestTime: '--:--', rarity: 0.65, status: 'hunting', img: 'https://images.unsplash.com/photo-1513593771513-7b58b6c4af38?w=600&q=80' },
         { sport: 'Corrida', dist: '42 km (Maratona)', bestTime: '--:--', rarity: 0.15, status: 'hunting', img: 'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=600&q=80' }
       ],
       swimming: [
-        { sport: 'Natação', dist: '100 m', bestTime: '--:--', rarity: 4.5, status: 'hunting', img: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&q=80' },
-        { sport: 'Natação', dist: '200 m', bestTime: '--:--', rarity: 2.1, status: 'hunting', img: 'https://images.unsplash.com/photo-1519315901367-f34ff9154487?w=600&q=80' },
-        { sport: 'Natação', dist: '400 m', bestTime: '--:--', rarity: 0.9, status: 'hunting', img: 'https://images.unsplash.com/photo-1560090995-01632a28895b?w=600&q=80' },
-        { sport: 'Natação', dist: '800 m', bestTime: '--:--', rarity: 0.35, status: 'hunting', img: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&q=80' },
-        { sport: 'Natação', dist: '1.500 m', bestTime: '--:--', rarity: 0.12, status: 'hunting', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80' }
+        { sport: 'Natação', dist: '100 m', bestTime: '--:--', rarity: 16.0, status: 'hunting', img: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&q=80' },
+        { sport: 'Natação', dist: '200 m', bestTime: '--:--', rarity: 8.5, status: 'hunting', img: 'https://images.unsplash.com/photo-1519315901367-f34ff9154487?w=600&q=80' },
+        { sport: 'Natação', dist: '400 m', bestTime: '--:--', rarity: 3.5, status: 'hunting', img: 'https://images.unsplash.com/photo-1560090995-01632a28895b?w=600&q=80' },
+        { sport: 'Natação', dist: '800 m', bestTime: '--:--', rarity: 1.2, status: 'hunting', img: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&q=80' },
+        { sport: 'Natação', dist: '1.500 m', bestTime: '--:--', rarity: 0.45, status: 'hunting', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80' }
       ],
       cycling: [
-        { sport: 'Ciclismo', dist: '10 km', bestTime: '--:--', rarity: 18.0, status: 'hunting', img: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=600&q=80' },
-        { sport: 'Ciclismo', dist: '25 km', bestTime: '--:--', rarity: 6.5, status: 'hunting', img: 'https://images.unsplash.com/photo-1541625602330-2277a4c46182?w=600&q=80' },
-        { sport: 'Ciclismo', dist: '50 km', bestTime: '--:--', rarity: 2.0, status: 'hunting', img: 'https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?w=600&q=80' },
+        { sport: 'Ciclismo', dist: '10 km', bestTime: '--:--', rarity: 20.0, status: 'hunting', img: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=600&q=80' },
+        { sport: 'Ciclismo', dist: '25 km', bestTime: '--:--', rarity: 7.5, status: 'hunting', img: 'https://images.unsplash.com/photo-1541625602330-2277a4c46182?w=600&q=80' },
+        { sport: 'Ciclismo', dist: '50 km', bestTime: '--:--', rarity: 2.2, status: 'hunting', img: 'https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?w=600&q=80' },
         { sport: 'Ciclismo', dist: '100 km (Gran Fondo)', bestTime: '--:--', rarity: 0.45, status: 'hunting', img: 'https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=600&q=80' },
         { sport: 'Ciclismo', dist: '160 km (Century)', bestTime: '--:--', rarity: 0.08, status: 'hunting', img: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=600&q=80' }
       ],
@@ -1119,16 +1120,16 @@
         { id: 'Dança', name: 'Dança', icon: '💃' }
       ],
       bodySkills: [
-        { category: 'Físicos', title: 'Ficar Acordado Direto por 1 Dia e Meio (36h)', status: 'unlocked', rarity: 19.5, date: '14/07/2018', desc: 'Superar 36 horas consecutivas acordado sem dormir.', img: 'https://images.unsplash.com/photo-1501139083538-0139583c060f?w=600&q=80' },
-        { category: 'Físicos', title: 'Andar de Patins', status: 'hunting', rarity: 11.0, date: 'Meta', desc: 'Patinar com equilíbrio, domínio de curvas e frenagem.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Roller_Skates.jpg?width=800' },
-        { category: 'Físicos', title: 'Andar de Skate', status: 'hunting', rarity: 4.5, date: 'Meta', desc: 'Remar, equilibrar na base e dominar curvas e obstáculos no skate.', img: 'https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?w=600&q=80' },
-        { category: 'Físicos', title: 'Pistol Squat (Agachamento Unilateral)', status: 'unlocked', rarity: 1.8, date: '2026-04', desc: 'Agachamento completo equilibrando em apenas uma perna.', img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=600&q=80' },
-        { category: 'Físicos', title: '20 Barras Fixas Estritas (Pull-ups)', status: 'hunting', rarity: 0.8, date: 'Meta', desc: 'Completar 20 repetições limpas na barra fixa.', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80' },
-        { category: 'Físicos', title: 'Muscle-Up na Barra Fixa', status: 'hunting', rarity: 0.25, date: 'Meta', desc: 'Subir a barra fixa passando o tronco inteiro acima da linha da barra.', img: 'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=600&q=80' },
-        { category: 'Físicos', title: 'Human Flag (Bandeira Humana)', status: 'hunting', rarity: 0.01, date: 'Meta', desc: 'Sustentar o corpo na horizontal segurando em uma barra vertical.', img: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&q=80' },
-        { category: 'Dança', title: 'Dançar Valsa', status: 'hunting', rarity: 6.5, date: 'Meta', desc: 'Dominar a condução e o passo base ternário da valsa.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Foskett_%26_Nika_Vlasenko.JPG?width=800' },
-        { category: 'Dança', title: 'Dançar Forró', status: 'hunting', rarity: 1.1, date: 'Meta', desc: 'Saber conduzir, girar e marcar o compasso no forró.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Show_de_forr%C3%B3.jpg?width=800' },
-        { category: 'Dança', title: 'Sarrada e Passinho do RJ (Funk)', status: 'hunting', rarity: 0.45, date: 'Meta', desc: 'Mandar o passinho de funk carioca com coordenação e ritmo.', img: 'https://images.unsplash.com/photo-1547153760-18fc86324498?w=600&q=80' }
+        { category: 'Físicos', title: 'Ficar Acordado Direto por 1 Dia e Meio (36h)', status: 'unlocked', rarity: 25.0, date: '14/07/2018', desc: 'Superar 36 horas consecutivas acordado sem dormir.', img: 'https://images.unsplash.com/photo-1501139083538-0139583c060f?w=600&q=80' },
+        { category: 'Físicos', title: 'Andar de Patins', status: 'hunting', rarity: 7.5, date: 'Meta', desc: 'Patinar com equilíbrio, domínio de curvas e frenagem.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Roller_Skates.jpg?width=800' },
+        { category: 'Físicos', title: 'Andar de Skate', status: 'hunting', rarity: 3.0, date: 'Meta', desc: 'Remar, equilibrar na base e dominar curvas e obstáculos no skate.', img: 'https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?w=600&q=80' },
+        { category: 'Físicos', title: 'Pistol Squat (Agachamento Unilateral)', status: 'hunting', rarity: 0.5, date: 'Meta', desc: 'Agachamento completo equilibrando em apenas uma perna.', img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=600&q=80' },
+        { category: 'Físicos', title: '20 Barras Fixas Estritas (Pull-ups)', status: 'hunting', rarity: 0.10, date: 'Meta', desc: 'Completar 20 repetições limpas na barra fixa.', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80' },
+        { category: 'Físicos', title: 'Muscle-Up na Barra Fixa', status: 'hunting', rarity: 0.05, date: 'Meta', desc: 'Subir a barra fixa passando o tronco inteiro acima da linha da barra.', img: 'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=600&q=80' },
+        { category: 'Físicos', title: 'Human Flag (Bandeira Humana)', status: 'hunting', rarity: 0.005, date: 'Meta', desc: 'Sustentar o corpo na horizontal segurando em uma barra vertical.', img: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&q=80' },
+        { category: 'Dança', title: 'Dançar Valsa', status: 'hunting', rarity: 4.0, date: 'Meta', desc: 'Dominar a condução e o passo base ternário da valsa.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Foskett_%26_Nika_Vlasenko.JPG?width=800' },
+        { category: 'Dança', title: 'Dançar Forró', status: 'hunting', rarity: 0.75, date: 'Meta', desc: 'Saber conduzir, girar e marcar o compasso no forró.', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Show_de_forr%C3%B3.jpg?width=800' },
+        { category: 'Dança', title: 'Sarrada e Passinho do RJ (Funk)', status: 'hunting', rarity: 0.22, date: 'Meta', desc: 'Mandar o passinho de funk carioca com coordenação e ritmo.', img: 'https://images.unsplash.com/photo-1547153760-18fc86324498?w=600&q=80' }
       ],
       gym: [
         { name: 'Supino Reto', group: 'Peito', oneRM: '100 kg', force4to6: '90 kg', hyper8to15: '78 kg', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80' },
@@ -1147,15 +1148,15 @@
         { id: 'Idiomas', name: 'Saber Falar Idiomas (39 Línguas)', icon: '🗣️' }
       ],
       knowledgeItems: [
-        { category: 'Acadêmico', title: 'Ensino Médio Técnico', status: 'hunting', rarity: 8.5, date: 'Titulação', desc: 'Formação técnica profissionalizante integrada ao ensino médio.', img: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80' },
-        { category: 'Acadêmico', title: 'Graduação (Farmácia - UnB)', status: 'unlocked', rarity: 12.5, date: '2025-12', desc: 'Graduação superior concluída em Farmácia pela Universidade de Brasília (UnB).', img: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&q=80' },
+        { category: 'Acadêmico', title: 'Ensino Médio Técnico', status: 'hunting', rarity: 10.0, date: 'Titulação', desc: 'Formação técnica profissionalizante integrada ao ensino médio.', img: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80' },
+        { category: 'Acadêmico', title: 'Graduação (Farmácia - UnB)', status: 'unlocked', rarity: 10.5, date: '2025-12', desc: 'Graduação superior concluída em Farmácia pela Universidade de Brasília (UnB).', img: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&q=80' },
         { category: 'Acadêmico', title: 'Pós-Graduação / Residência', status: 'hunting', rarity: 0.18, date: 'Conclusão 2028', desc: 'Programa de pós-graduação prática em regime de Residência em Saúde (previsão de conclusão em 2028).', img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80' },
-        { category: 'Acadêmico', title: 'Mestrado (Master\'s Degree)', status: 'hunting', rarity: 2.8, date: 'Meta', desc: 'Título acadêmico de Mestre em programa stricto sensu.', img: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80' },
+        { category: 'Acadêmico', title: 'Mestrado (Master\'s Degree)', status: 'hunting', rarity: 2.2, date: 'Meta', desc: 'Título acadêmico de Mestre em programa stricto sensu.', img: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80' },
         { category: 'Acadêmico', title: 'Doutorado (PhD / Doctorate)', status: 'hunting', rarity: 0.45, date: 'Meta', desc: 'Grau máximo de titulação acadêmica e defesa de tese inédita.', img: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&q=80' },
 
-        { category: 'Certificações', title: 'Inglês: Cambridge C2 Proficiency (CPE)', status: 'hunting', rarity: 0.15, date: 'Meta C2', desc: 'Domínio pleno C2 (ou IELTS 8.5-9.0 / TOEFL iBT 114-120).', img: 'https://flagcdn.com/w640/gb.png', imgContain: false },
-        { category: 'Certificações', title: 'Espanhol: DELE C2 (Instituto Cervantes)', status: 'hunting', rarity: 0.08, date: 'Meta C2', desc: 'Grau máximo de competência oficial no idioma espanhol.', img: 'https://flagcdn.com/w640/es.png', imgContain: false },
-        { category: 'Certificações', title: 'Japonês: JLPT N1 (Fundação Japão)', status: 'hunting', rarity: 0.02, date: 'Meta N1', desc: 'Grau máximo N1 exigindo domínio de ~2.000 kanjis.', img: 'https://flagcdn.com/w640/jp.png', imgContain: false }
+        { category: 'Certificações', title: 'Inglês: Cambridge C2 Proficiency (CPE)', status: 'hunting', rarity: 0.03, date: 'Meta C2', desc: 'Domínio pleno C2 (ou IELTS 8.5-9.0 / TOEFL iBT 114-120).', img: 'https://flagcdn.com/w640/gb.png', imgContain: false },
+        { category: 'Certificações', title: 'Espanhol: DELE C2 (Instituto Cervantes)', status: 'hunting', rarity: 0.001, date: 'Meta C2', desc: 'Grau máximo de competência oficial no idioma espanhol.', img: 'https://flagcdn.com/w640/es.png', imgContain: false },
+        { category: 'Certificações', title: 'Japonês: JLPT N1 (Fundação Japão)', status: 'hunting', rarity: 0.015, date: 'Meta N1', desc: 'Grau máximo N1 exigindo domínio de ~2.000 kanjis.', img: 'https://flagcdn.com/w640/jp.png', imgContain: false }
       ],
 
       // --- ABA 6: MAPA (ESTADOS VISITADOS + PONTOS TURÍSTICOS + ÁLBUNS DE FOTOS) ---
@@ -1226,61 +1227,103 @@
         }
       ],
 
-      // --- ABA 7: CÍRCULO DE REFERÊNCIAS (ALL-TIME — BASEADO NO DIÁRIO & REGRAS) ---
-      // Regras detalhadas salvas em Regras_Circulo_Social.txt
-      // Pilares (total base = 100): contrib (22), skills (20), intellect (18), wealth (15), aesthetics (13), family (12)
-      // Modificador de Trajetória ("Fator Virada / Cavalo Azarão"): -10 a +10 (nota final travada entre 0 e 100)
+      // --- ABA 7: CÍRCULO (ALL-TIME — CALIBRADO PELO DIÁRIO) ---
       socialCircle: [
         {
-          name: 'Pedro (Você)',
-          relation: 'Autor do Arquivo • Referência Base',
-          role: 'Farmacêutico (UnB) • Residente em Saúde • Criador & Estratégia',
-          tier: 'A-',
-          score: 70.5,
-          isSelf: true,
-          isTemplate: false,
-          dataLevel: 'Completo',
-          underdogBonus: 2.0,
-          underdogLabel: '+2.0 • Construção Própria',
-          avatar: '',
-          initials: 'PE',
-          pillars: { contrib: 13.5, skills: 12.0, intellect: 14.5, wealth: 9.0, aesthetics: 9.0, family: 10.5 },
-          highlights: ['Farmácia UnB', 'Residência em Saúde', 'Power BI SINASC', 'Casamento 2026', '5k/10k & Pistol Squat'],
-          summary: 'Perfil calibrado inicialmente com os marcos já registrados neste site: graduação em Farmácia (UnB), Residência em Saúde (previsão 2028), criação do painel público Power BI de Planaltina/GO e deste site, casamento oficial (08/11/2026), corrida 5k/10k, Pistol Squat e manutenção prática. Conforme você enviar os relatos do seu diário, ajustamos sua nota e adicionamos cada pessoa do seu convívio.'
+          name: 'Ducha', relation: 'Amigo', role: 'Engenharia Civil • Intercâmbio Unicamp',
+          tier: 'A+', score: 80.0, virada: '+2', initials: 'DU', avatar: '',
+          pillars: { contrib: 16, skills: 12, intellect: 16.5, wealth: 13.5, aesthetics: 10.5, family: 9.5 },
+          summary: 'Engenheiro Civil com intercâmbio na Unicamp. Honrou a boa estrutura familiar com formação de ponta e forte carisma.'
         },
         {
-          name: '[Modelo] Perfil Impacto & Virada',
-          relation: 'Exemplo de Card — Substituir via Diário',
-          role: 'Inovação / Ciência / Liderança • Alta Trajetória de Superação',
-          tier: 'S',
-          score: 88.0,
-          isSelf: false,
-          isTemplate: true,
-          dataLevel: 'Médio',
-          underdogBonus: 7.0,
-          underdogLabel: '+7.0 • Cavalo Azarão',
-          avatar: '',
-          initials: 'M1',
-          pillars: { contrib: 19.0, skills: 12.5, intellect: 16.5, wealth: 12.5, aesthetics: 10.0, family: 10.5 },
-          highlights: ['Projeto de Alto Impacto', 'Salto Social', 'Multiesfera'],
-          summary: 'Card-modelo demonstrando como alguém com forte contribuição à sociedade, intelecto criativo e história real de virada ("Cavalo Azarão") aparece no índice. Assim que você me mandar os perfis reais do seu diário, removo estes modelos e publico seu círculo real.'
+          name: 'Lurdes', relation: 'Amigo', role: 'Alta Performance • Patrimônio & Estratégia',
+          tier: 'A', score: 76.5, virada: '+3', initials: 'LU', avatar: '',
+          pillars: { contrib: 14.5, skills: 11, intellect: 15.5, wealth: 14, aesthetics: 8.5, family: 10 },
+          summary: 'Intelecto afiado, excelente condição financeira e foco fora da curva. Em evolução constante nas habilidades sociais.'
         },
         {
-          name: '[Modelo] Perfil Prático, Ofícios & Caráter',
-          relation: 'Exemplo de Card — Substituir via Diário',
-          role: 'Autonomia Prática / Emergência / Corpo & Família Sólida',
-          tier: 'A',
-          score: 81.5,
-          isSelf: false,
-          isTemplate: true,
-          dataLevel: 'Parcial',
-          underdogBonus: 3.5,
-          underdogLabel: '+3.5 • Honrou a Base',
-          avatar: '',
-          initials: 'M2',
-          pillars: { contrib: 14.0, skills: 18.5, intellect: 12.0, wealth: 11.5, aesthetics: 10.5, family: 11.5 },
-          highlights: ['Sobrevivência & Ofícios', 'Ação sob Pressão', 'Família Estruturada'],
-          summary: 'Card-modelo mostrando como o sistema valoriza alto domínio prático (sobrevivencialismo, saúde de emergência, consertos manuais, culinária autoral e preparo físico) aliado a caráter e família — habilidades que nenhuma IA substitui.'
+          name: 'Luiz Henrique', relation: 'Amigo (SP)', role: 'Engenharia de Produção • Mackenzie',
+          tier: 'A', score: 76.0, virada: '+1.5', initials: 'LH', avatar: '',
+          pillars: { contrib: 14.5, skills: 12.5, intellect: 15, wealth: 13.5, aesthetics: 9.5, family: 9.5 },
+          summary: 'Engenheiro de Produção formado no Mackenzie. Sólida base acadêmica, boa estrutura patrimonial e parceria de longa data.'
+        },
+        {
+          name: 'Pedro (Você)', relation: 'Você', role: 'Farmacêutico UnB • Residente em Saúde',
+          tier: 'A', score: 75.5, virada: '+2', initials: 'PE', avatar: '',
+          pillars: { contrib: 15.5, skills: 12.5, intellect: 15.5, wealth: 9.5, aesthetics: 10.5, family: 10 },
+          summary: 'Farmacêutico (UnB) e Residente em Saúde com impacto real (Power BI SINASC e UBS no Maps/Waze), casamento sólido e rotina de saúde/estética disciplinada.'
+        },
+        {
+          name: 'Eurico', relation: 'Amigo', role: 'Viagens • Repertório de Mundo',
+          tier: 'A', score: 74.5, virada: '+2.5', initials: 'EU', avatar: '',
+          pillars: { contrib: 13.5, skills: 13, intellect: 14.5, wealth: 11.5, aesthetics: 9.5, family: 10 },
+          summary: 'Em ótima fase de vida, colecionando viagens, repertório cultural e evolução nítida nas habilidades sociais.'
+        },
+        {
+          name: 'Mikaely', relation: 'Esposa', role: 'Parceria de Vida • Estudos & Rotina',
+          tier: 'A', score: 74.0, virada: '+2', initials: 'MI', avatar: '',
+          pillars: { contrib: 13.5, skills: 13, intellect: 14, wealth: 9.5, aesthetics: 11, family: 11 },
+          summary: 'Companheira desde o IFG e esposa (2026). Disciplina competitiva nos estudos para concursos, cuidado diário com a casa e base familiar forte.'
+        },
+        {
+          name: 'Gabriel Felizardo', relation: 'Primo', role: 'Vida Internacional • Europa',
+          tier: 'A-', score: 73.5, virada: '+3', initials: 'GF', avatar: '',
+          pillars: { contrib: 13, skills: 13, intellect: 14, wealth: 11.5, aesthetics: 9.5, family: 9.5 },
+          summary: 'Primo criado junto em SP que construiu vida independente na Europa. Autonomia internacional e atenção constante à saúde.'
+        },
+        {
+          name: 'João Guilherme Bouzan', relation: 'Amigo (SP)', role: 'Logística • Viagens Internacionais',
+          tier: 'A-', score: 73.0, virada: '+2', initials: 'JG', avatar: '',
+          pillars: { contrib: 13, skills: 12, intellect: 13.5, wealth: 13.5, aesthetics: 9.5, family: 9.5 },
+          summary: 'Atuação em logística, boa estrutura patrimonial e repertório internacional recente (viagem ao Japão).'
+        },
+        {
+          name: 'Luan', relation: 'Amigo (Faculdade)', role: 'Farmacêutico • Residente Fiocruz',
+          tier: 'A-', score: 72.5, virada: '+2', initials: 'LN', avatar: '',
+          pillars: { contrib: 16, skills: 11.5, intellect: 15, wealth: 9.5, aesthetics: 9, family: 9.5 },
+          summary: 'Residente na Fiocruz com atuação forte em saúde pública, congressos e carreira acadêmica estruturada.'
+        },
+        {
+          name: 'Tia Socorro', relation: 'Tia & Madrinha', role: 'Advogada • Apoio Familiar',
+          tier: 'A-', score: 72.0, virada: '+3', initials: 'SO', avatar: '',
+          pillars: { contrib: 14, skills: 11.5, intellect: 13.5, wealth: 12.5, aesthetics: 8.5, family: 9 },
+          summary: 'Advogada e madrinha. Construiu patrimônio próprio e oferece apoio material concreto à família.'
+        },
+        {
+          name: 'Claudio', relation: 'Pai', role: 'Superação Material • Empreendimento',
+          tier: 'B+', score: 71.5, virada: '+4.5', initials: 'CL', avatar: '',
+          pillars: { contrib: 12.5, skills: 13.5, intellect: 12, wealth: 14, aesthetics: 8.5, family: 6.5 },
+          summary: 'Origem simples em Pernambuco até alcançar excelente patamar financeiro. Forte trajetória de virada material.'
+        },
+        {
+          name: 'Felipe (GYNPSI)', relation: 'Amigo', role: 'Convivência Próxima • Versatilidade',
+          tier: 'B+', score: 69.5, virada: '+2', initials: 'FE', avatar: '',
+          pillars: { contrib: 12.5, skills: 12.5, intellect: 13.5, wealth: 10.5, aesthetics: 8, family: 10.5 },
+          summary: 'Amigo próximo de longa data. Inteligente, versátil e presença fiel nos encontros e jogos do grupo.'
+        },
+        {
+          name: 'Sandra', relation: 'Mãe', role: 'Base Familiar • Incentivo aos Estudos',
+          tier: 'B+', score: 68.5, virada: '+5', initials: 'SA', avatar: '',
+          pillars: { contrib: 12.5, skills: 12.5, intellect: 11.5, wealth: 9.5, aesthetics: 8.5, family: 9 },
+          summary: 'Origem muito humilde no interior do Ceará. Presença materna firme que sempre incentivou os estudos desde a infância.'
+        },
+        {
+          name: 'Matheus Sevilha', relation: 'Colega de Residência', role: 'Farmacêutico • Microbiologia & Prática',
+          tier: 'B', score: 67.5, virada: '+2', initials: 'MS', avatar: '',
+          pillars: { contrib: 13.5, skills: 12.5, intellect: 13.5, wealth: 8.5, aesthetics: 8, family: 9.5 },
+          summary: 'Parceiro diário na residência, perfil técnico forte em laboratório/microbiologia e disposição prática no dia a dia.'
+        },
+        {
+          name: 'Kaic', relation: 'Amigo', role: 'Vivência Prática • Resiliência',
+          tier: 'B', score: 67.0, virada: '+2', initials: 'KA', avatar: '',
+          pillars: { contrib: 12, skills: 13.5, intellect: 12.5, wealth: 9.5, aesthetics: 8.5, family: 9 },
+          summary: 'Amigo presente e trabalhador, com vivência prática variada e olhar atento para comunicação e tecnologia.'
+        },
+        {
+          name: 'Luiz Gustavo', relation: 'Amigo', role: 'Parceria & Convivência',
+          tier: 'B', score: 66.0, virada: '+2.5', initials: 'LG', avatar: '',
+          pillars: { contrib: 12, skills: 12, intellect: 12, wealth: 9.5, aesthetics: 8, family: 10 },
+          summary: 'Amigo próximo de longa data, leal ao grupo e de trajetória batalhadora.'
         }
       ]
     };
@@ -1468,40 +1511,43 @@
       return `
         <div class="border ${borderHighlight} rounded-2xl p-5 shadow-sm transition hover:shadow-md">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-stone-100">
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-4 min-w-0">
               ${getRankMedalBadge(pos)}
-              <img src="${p.avatar}" class="w-14 h-14 rounded-2xl object-cover border border-amber-200 bg-stone-100" alt="${p.name}" />
-              <div>
+              <img src="${p.avatar}" class="w-14 h-14 rounded-2xl object-cover border border-amber-200 bg-stone-100 shrink-0" alt="${p.name}" />
+              <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <h3 class="text-lg font-bold text-stone-900">${p.name}</h3>
                   <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200">${p.riotId}</span>
                   <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Tier ${p.tier}</span>
                 </div>
-                <p class="text-xs text-stone-500 mt-1"><strong>Função Principal:</strong> ${p.role} • <strong>Campeões Assinatura:</strong> ${p.signature}</p>
+                <p class="text-xs text-stone-500 mt-1">${p.role} • ${p.signature}</p>
               </div>
             </div>
 
-            <div class="flex items-center gap-3 self-start lg:self-center">
-              <div class="text-right bg-amber-50/60 border border-amber-200/70 px-4 py-2 rounded-xl">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800">Nota Composta</span>
-                <span class="text-2xl font-bold text-stone-900">${p.score} <span class="text-xs font-normal text-stone-400">/ 100</span></span>
+            <div class="flex items-center gap-3 self-start lg:self-center shrink-0">
+              <div class="text-right bg-amber-50/60 border border-amber-200/70 px-4 py-2 rounded-xl whitespace-nowrap">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800">Nota</span>
+                <span class="inline-flex items-baseline gap-1 whitespace-nowrap">
+                  <span class="text-2xl font-bold text-stone-900">${Number(p.score).toFixed(1)}</span>
+                  <span class="text-xs font-normal text-stone-400">/ 100</span>
+                </span>
               </div>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 text-xs">
             <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Elo Atual & Pico</span>
+              <span class="text-[11px] font-semibold text-amber-800 uppercase">Elo & Pico</span>
               <div class="font-bold text-stone-900 mt-1">${p.currentElo}</div>
               <div class="text-stone-500 mt-0.5">Pico: ${p.peakElo}</div>
             </div>
             <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Winrate, KDA & KP%</span>
+              <span class="text-[11px] font-semibold text-amber-800 uppercase">WR, KDA & KP%</span>
               <div class="font-bold text-stone-900 mt-1">${p.winrate}</div>
               <div class="text-stone-500 mt-0.5">KDA: ${p.kda}</div>
             </div>
             <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Conversão (DPM & CS/m)</span>
+              <span class="text-[11px] font-semibold text-amber-800 uppercase">Dano & Farm</span>
               <div class="font-bold text-stone-900 mt-1">${p.dpmGpm}</div>
             </div>
             <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
@@ -1510,9 +1556,7 @@
             </div>
           </div>
 
-          <p class="text-xs text-stone-600 mt-3 pt-3 border-t border-stone-100 leading-relaxed">
-            <strong>Veredito Analítico:</strong> ${p.summary}
-          </p>
+          <p class="text-xs text-stone-600 mt-3 pt-3 border-t border-stone-100 leading-relaxed">${p.summary}</p>
         </div>
       `;
     }
@@ -1521,25 +1565,54 @@
       const pillarsGrid = document.getElementById('lol-pillars-grid');
       const pillars = mode === '2026'
         ? [
-            { title: '1. Elo & Pico S2026 (35 pts)', desc: 'SoloQ & Flex exclusivos de 2026' },
-            { title: '2. Impacto S2026 (25 pts)', desc: 'Winrate, KDA & KP% da season' },
-            { title: '3. Conversão S2026 (20 pts)', desc: 'DPM, Dano/Ouro & CS/m em 2026' },
-            { title: '4. Visão & Macro S2026 (12 pts)', desc: 'VSPM & presença nas partidas' },
-            { title: '5. Pool na S2026 (8 pts)', desc: 'Campeões & WR jogados em 2026' }
+            { title: '1. Elo & Pico', pts: '35 pts' },
+            { title: '2. WR, KDA & KP', pts: '25 pts' },
+            { title: '3. Dano & Farm', pts: '20 pts' },
+            { title: '4. Visão', pts: '12 pts' },
+            { title: '5. Pool', pts: '8 pts' }
           ]
         : [
-            { title: '1. Elo & Histórico (35 pts)', desc: 'SoloQ, Flex & Picos S6–S2026' },
-            { title: '2. Impacto Geral (25 pts)', desc: 'Winrate, KDA & KP%' },
-            { title: '3. Conversão (15 pts)', desc: 'DPM, Dano/Ouro & CS/m' },
-            { title: '4. Visão & Macro (15 pts)', desc: 'VSPM, Objetivos & Pressão' },
-            { title: '5. Challenges & Maestria (10 pts)', desc: 'Desafios Acumulados & Carreira' }
+            { title: '1. Elo & Histórico', pts: '35 pts' },
+            { title: '2. Impacto', pts: '25 pts' },
+            { title: '3. Dano & Farm', pts: '15 pts' },
+            { title: '4. Visão & Macro', pts: '15 pts' },
+            { title: '5. Maestria & Challenges', pts: '10 pts' }
           ];
       pillarsGrid.innerHTML = pillars.map(pl => `
-        <div class="bg-amber-50/50 rounded-xl p-3 border border-amber-200/70">
-          <strong class="block text-amber-900">${pl.title}</strong>
-          <span class="text-stone-600">${pl.desc}</span>
+        <div class="bg-amber-50/50 rounded-xl px-3 py-2 border border-amber-200/70 flex items-center justify-between gap-2 text-xs">
+          <strong class="text-stone-800">${pl.title}</strong>
+          <span class="font-bold text-amber-800 whitespace-nowrap">${pl.pts}</span>
         </div>
       `).join('');
+    }
+
+    function renderLolHighlightsBar(show) {
+      const bar = document.getElementById('lol-highlights-bar');
+      if (!bar) return;
+      if (!show) {
+        bar.innerHTML = '';
+        bar.classList.add('hidden');
+        return;
+      }
+      const items = [
+        { label: '👑 Pico Elo', value: 'Lurdes (Mestre 282 LP)' },
+        { label: '🎯 WR & KDA', value: 'Pedro (58% • 3.79)' },
+        { label: '💥 Dano & OP', value: 'Heitor (960 DPM • 6.1)' },
+        { label: '👁️ Visão', value: 'Pedro (1.60 VSPM)' },
+        { label: '🔥 Volume', value: 'Marcos (806 jogos)' },
+        { label: '🎭 Pool', value: 'Felipe (92 champs)' }
+      ];
+      bar.classList.remove('hidden');
+      bar.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          ${items.map(it => `
+            <div class="bg-white border border-amber-200/80 rounded-xl px-3 py-2.5 shadow-sm">
+              <span class="block text-[11px] font-semibold text-amber-800">${it.label}</span>
+              <strong class="block text-xs text-stone-900 mt-0.5 whitespace-nowrap">${it.value}</strong>
+            </div>
+          `).join('')}
+        </div>
+      `;
     }
 
     function buildS2026FullCard(p, pos) {
@@ -1552,52 +1625,52 @@
       return `
         <div class="border ${borderHighlight} rounded-2xl p-5 shadow-sm transition hover:shadow-md">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-stone-100">
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-4 min-w-0">
               ${getRankMedalBadge(pos)}
-              <img src="${p.avatar}" class="w-14 h-14 rounded-2xl object-cover border border-amber-200 bg-stone-100" alt="${p.name}" />
-              <div>
+              <img src="${p.avatar}" class="w-14 h-14 rounded-2xl object-cover border border-amber-200 bg-stone-100 shrink-0" alt="${p.name}" />
+              <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <h3 class="text-lg font-bold text-stone-900">${p.name}</h3>
                   <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200">${p.riotId}</span>
                   <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Tier ${s.tier}</span>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Exclusivo S2026</span>
                 </div>
-                <p class="text-xs text-stone-500 mt-1"><strong>Função em S2026:</strong> ${p.role} • <strong>Destaques S2026:</strong> ${s.signature}</p>
+                <p class="text-xs text-stone-500 mt-1">${p.role} • ${s.signature}</p>
               </div>
             </div>
 
-            <div class="flex items-center gap-3 self-start lg:self-center">
-              <div class="text-right bg-amber-50/60 border border-amber-200/70 px-4 py-2 rounded-xl">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800">Nota S2026</span>
-                <span class="text-2xl font-bold text-stone-900">${s.score.toFixed(1)} <span class="text-xs font-normal text-stone-400">/ 100</span></span>
+            <div class="flex items-center gap-3 self-start lg:self-center shrink-0">
+              <div class="text-right bg-amber-50/60 border border-amber-200/70 px-4 py-2 rounded-xl whitespace-nowrap">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800">Nota</span>
+                <span class="inline-flex items-baseline gap-1 whitespace-nowrap">
+                  <span class="text-2xl font-bold text-stone-900">${s.score.toFixed(1)}</span>
+                  <span class="text-xs font-normal text-stone-400">/ 100</span>
+                </span>
               </div>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 text-xs">
             <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Elo & Pico (S2026)</span>
+              <span class="text-[11px] font-semibold text-amber-800 uppercase">Elo & Pico</span>
               <div class="font-bold text-stone-900 mt-1">${s.elo}</div>
               <div class="text-stone-500 mt-0.5">Pico: ${s.peak}</div>
             </div>
             <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Winrate, KDA & KP% (S2026)</span>
+              <span class="text-[11px] font-semibold text-amber-800 uppercase">WR, KDA & KP%</span>
               <div class="font-bold text-stone-900 mt-1">${s.winrate}</div>
               <div class="text-stone-500 mt-0.5">KDA: ${s.kda}</div>
             </div>
             <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Conversão DPM & CS/m (S2026)</span>
+              <span class="text-[11px] font-semibold text-amber-800 uppercase">Dano & Farm</span>
               <div class="font-bold text-stone-900 mt-1">${s.dpmGpm}</div>
             </div>
             <div class="bg-stone-50/70 rounded-xl p-3 border border-stone-200/70">
-              <span class="text-[11px] font-semibold text-amber-800 uppercase">Visão & Pool (S2026)</span>
+              <span class="text-[11px] font-semibold text-amber-800 uppercase">Visão & Pool</span>
               <div class="font-bold text-stone-900 mt-1">${s.visionPool}</div>
             </div>
           </div>
 
-          <p class="text-xs text-stone-600 mt-3 pt-3 border-t border-stone-100 leading-relaxed">
-            <strong>Análise Exclusiva S2026:</strong> ${s.summary}
-          </p>
+          <p class="text-xs text-stone-600 mt-3 pt-3 border-t border-stone-100 leading-relaxed">${s.summary}</p>
         </div>
       `;
     }
@@ -1609,9 +1682,10 @@
       const pillarsGrid = document.getElementById('lol-pillars-grid');
 
       if (selectedLolYear === 'all') {
-        subtitle.textContent = 'Avaliação histórica acumulada (0 a 100 pts) combinando OP.GG + LeagueOfGraphs + Histórico Completo, Maestria & Challenges';
-        counter.textContent = '12 Jogadores Analisados • Todos os Tempos';
+        subtitle.textContent = 'Histórico consolidado (S6–S16), maestria e Challenges';
+        counter.textContent = '12 Jogadores • Todos os Tempos';
         renderLolPillars('all');
+        renderLolHighlightsBar(false);
         pillarsGrid.style.display = 'grid';
         container.innerHTML = appData.lolFriendsRank.map(p => buildFullLolCard(p)).join('');
         return;
@@ -1643,14 +1717,16 @@
 
       if (isDetailedYear) {
         activePlayers.sort((a, b) => b.player.s2026.score - a.player.s2026.score);
-        subtitle.textContent = 'Avaliação exclusiva da Temporada 2026 (somente números de 2026 — sem histórico anterior, maestria acumulada ou Challenges)';
-        counter.textContent = `${activePlayers.length} Ativos em 2026 • Somente Dados S2026`;
+        subtitle.textContent = 'Encerramento da Temporada — dados exclusivos do ano';
+        counter.textContent = `${activePlayers.length} Ativos • ${yearLabel}`;
         renderLolPillars('2026');
+        renderLolHighlightsBar(true);
         pillarsGrid.style.display = 'grid';
       } else {
         activePlayers.sort((a, b) => b.yData.score - a.yData.score);
-        subtitle.textContent = `Classificação anual consolidada em ${yearLabel} (ordenado pelo maior Elo alcançado no ano)`;
-        counter.textContent = `${activePlayers.length} Ativos em ${yearLabel}`;
+        subtitle.textContent = `Classificação consolidada em ${yearLabel}`;
+        counter.textContent = `${activePlayers.length} Ativos • ${yearLabel}`;
+        renderLolHighlightsBar(false);
         pillarsGrid.style.display = 'none';
       }
 
@@ -2293,35 +2369,21 @@
       container.innerHTML = `<svg viewBox="0 0 380 345" class="w-full h-full">${rects}</svg>`;
     }
 
-    // ================= 7. RENDERIZAR ABA CÍRCULO (ÍNDICE DE IMPACTO & VIDA — ALL-TIME) =================
+    // ================= 7. RENDERIZAR ABA CÍRCULO (ALL-TIME) =================
     const CIRCLE_PILLARS = [
-      { key: 'contrib',    label: 'Impacto & Alcance',    icon: '🌍', max: 22 },
-      { key: 'skills',     label: 'Prática & Corpo',      icon: '🛠️', max: 20 },
-      { key: 'intellect',  label: 'Intelecto & Obra',     icon: '🧠', max: 18 },
-      { key: 'wealth',     label: 'Patrimônio & Uso',     icon: '🏛️', max: 15 },
-      { key: 'aesthetics', label: 'Estética & Presença',  icon: '✨', max: 13 },
-      { key: 'family',     label: 'Família & Caráter',    icon: '🏡', max: 12 }
+      { key: 'contrib',    label: 'Impacto',           icon: '🌍', max: 22 },
+      { key: 'skills',     label: 'Prática & Corpo',   icon: '🛠️', max: 20 },
+      { key: 'intellect',  label: 'Intelecto & Obra',  icon: '🧠', max: 18 },
+      { key: 'wealth',     label: 'Patrimônio',        icon: '🏛️', max: 15 },
+      { key: 'aesthetics', label: 'Estética',          icon: '✨', max: 13 },
+      { key: 'family',     label: 'Família & Caráter', icon: '🏡', max: 12 }
     ];
-
-    function toggleCircleRules() {
-      const panel = document.getElementById('circle-rules-panel');
-      const btn = document.getElementById('circle-rules-toggle-btn');
-      if (!panel) return;
-      const willShow = panel.classList.contains('hidden');
-      panel.classList.toggle('hidden');
-      if (btn) {
-        btn.textContent = willShow ? '📖 Ocultar Regras & Pesos' : '📖 Ver Regras & Pesos (6 Pilares + Fator Virada)';
-      }
-    }
 
     function buildCircleAvatar(p) {
       if (p.avatar) {
-        return `<img src="${p.avatar}" alt="${p.name}" class="w-16 h-16 rounded-2xl object-cover border border-amber-200 bg-amber-50 shrink-0 shadow-sm" />`;
+        return `<img src="${p.avatar}" alt="${p.name}" class="w-12 h-12 rounded-2xl object-cover border border-amber-200 bg-amber-50 shrink-0 shadow-sm" />`;
       }
-      const badgeBg = p.isTemplate
-        ? 'from-stone-100 to-stone-50 border-stone-300 text-stone-500'
-        : 'from-amber-100 to-amber-50 border-amber-300 text-amber-900';
-      return `<div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${badgeBg} border flex items-center justify-center font-extrabold text-lg shrink-0 shadow-sm">${p.initials || p.name.slice(0, 2).toUpperCase()}</div>`;
+      return `<div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-50 border border-amber-300 text-amber-900 flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">${p.initials || p.name.slice(0, 2).toUpperCase()}</div>`;
     }
 
     function countStrongPillars(p) {
@@ -2338,131 +2400,37 @@
         return countStrongPillars(b) - countStrongPillars(a);
       });
 
-      const realList = sorted.filter(p => !p.isTemplate);
-      const calcPool = realList.length >= 2 ? realList : sorted;
-      const top5 = calcPool.slice(0, 5);
-      const avgTop5 = top5.length > 0 ? (top5.reduce((acc, p) => acc + p.score, 0) / top5.length) : 0;
-      const avgText = avgTop5.toFixed(1);
-
-      const radius = 30;
-      const circumference = 2 * Math.PI * radius;
-      const dashOffset = circumference * (1 - Math.min(100, avgTop5) / 100);
-      const usingTemplates = realList.length < 2;
-
       headerEl.innerHTML = `
-        <div class="bg-white border border-amber-200/80 rounded-2xl p-6 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-6">
-            <div class="max-w-2xl space-y-1.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
-                  ✦ Índice Pessoal • All-Time (Diário)
-                </span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-stone-50 text-stone-600 border border-stone-200">
-                  ${realList.length} ${realList.length === 1 ? 'Perfil Real' : 'Perfis Reais'} ${usingTemplates ? '• +2 Modelos' : ''}
-                </span>
-              </div>
-              <h2 class="text-xl font-bold text-stone-900">🌟 Círculo de Referências — Índice de Impacto &amp; Vida</h2>
-              <p class="text-sm text-stone-500 leading-relaxed">
-                Inspirado na ideia de que <strong class="text-stone-700">“você é a média das 5 pessoas com quem mais convive”</strong>: registro contínuo de todo o histórico do diário para celebrar pessoas incríveis do seu convívio e alimentar uma rivalidade saudável de evolução.
-              </p>
-            </div>
-
-            <div class="flex items-center gap-4 bg-gradient-to-br from-amber-50/70 to-white border border-amber-200/80 rounded-2xl px-5 py-3.5">
-              <div class="relative w-[72px] h-[72px] shrink-0 flex items-center justify-center">
-                <svg class="w-[72px] h-[72px] -rotate-90" viewBox="0 0 72 72">
-                  <defs>
-                    <linearGradient id="circleAvgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#D97706" />
-                      <stop offset="100%" stop-color="#FBBF24" />
-                    </linearGradient>
-                  </defs>
-                  <circle cx="36" cy="36" r="${radius}" fill="#FFFDF7" stroke="#FEF3C7" stroke-width="6" />
-                  <circle cx="36" cy="36" r="${radius}" fill="none" stroke="url(#circleAvgGrad)" stroke-width="6"
-                          stroke-linecap="round"
-                          stroke-dasharray="${circumference.toFixed(2)}"
-                          stroke-dashoffset="${dashOffset.toFixed(2)}" />
-                </svg>
-                <span class="absolute text-sm font-extrabold text-amber-900">${avgText}</span>
-              </div>
-              <div>
-                <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-800">Média do Top 5</span>
-                <div class="text-xs font-semibold text-stone-800 mt-0.5">${usingTemplates ? 'Prévia com modelos' : `Base: Top ${top5.length} do círculo`}</div>
-                <div class="text-[11px] text-stone-500 mt-0.5">Recalculada a cada relato</div>
-              </div>
-            </div>
+        <div class="bg-white border border-amber-200/80 rounded-2xl px-6 py-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-stone-900">🌟 Círculo</h2>
+            <p class="text-xs text-stone-500 mt-0.5">Pessoas marcantes da vida</p>
           </div>
-
-          <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
-            <button id="circle-rules-toggle-btn" onclick="toggleCircleRules()" class="gold-pill-btn gold-pill-inactive px-3.5 py-2 rounded-xl border text-xs font-semibold">
-              📖 Ver Regras &amp; Pesos (6 Pilares + Fator Virada)
-            </button>
-            <span class="text-xs text-stone-400">Manual completo salvo na pasta do site: <strong class="text-stone-600">Regras_Circulo_Social.txt</strong></span>
-          </div>
-
-          <div id="circle-rules-panel" class="hidden pt-2 space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-              <div class="bg-amber-50/40 rounded-xl p-3.5 border border-amber-200/70">
-                <strong class="block text-amber-900">1. 🌍 Impacto, Caridade &amp; Alcance (22 pts)</strong>
-                <span class="text-stone-600 mt-1 block">Salto p/ humanidade (ciência, saúde, infra, IA), voluntariado real, reputação e "Teste do E Se Não Existisse?".</span>
-              </div>
-              <div class="bg-amber-50/40 rounded-xl p-3.5 border border-amber-200/70">
-                <strong class="block text-amber-900">2. 🛠️ Prática, Sobrevivência &amp; Corpo (20 pts)</strong>
-                <span class="text-stone-600 mt-1 block">Sobrevivencialismo real, saúde de emergência, consertos manuais/eletrônica, culinária autoral e marcos físicos.</span>
-              </div>
-              <div class="bg-amber-50/40 rounded-xl p-3.5 border border-amber-200/70">
-                <strong class="block text-amber-900">3. 🧠 Intelecto, Criação &amp; Mundo (18 pts)</strong>
-                <span class="text-stone-600 mt-1 block">Formação/estratégia, obras autorais (sites, livros, jogos, arte), viagens raras e autonomia de vida.</span>
-              </div>
-              <div class="bg-amber-50/40 rounded-xl p-3.5 border border-amber-200/70">
-                <strong class="block text-amber-900">4. 🏛️ Patrimônio &amp; Uso Ativo (15 pts)</strong>
-                <span class="text-stone-600 mt-1 block">Independência financeira, conquistas materiais e uso ativo dos recursos para criar e impulsionar projetos.</span>
-              </div>
-              <div class="bg-amber-50/40 rounded-xl p-3.5 border border-amber-200/70">
-                <strong class="block text-amber-900">5. ✨ Estética, Estilo &amp; Presença (13 pts)</strong>
-                <span class="text-stone-600 mt-1 block">Harmonia estética natural, cuidado pessoal, estilo/moda e boa apresentação no mundo real.</span>
-              </div>
-              <div class="bg-amber-50/40 rounded-xl p-3.5 border border-amber-200/70">
-                <strong class="block text-amber-900">6. 🏡 Família, Legado &amp; Caráter (12 pts)</strong>
-                <span class="text-stone-600 mt-1 block">Família sólida, filhos bem criados (qualidade &gt; quantidade), lealdade, resiliência emocional (traição grave deduz forte).</span>
-              </div>
-            </div>
-            <div class="bg-stone-50 border border-stone-200/80 rounded-xl p-3.5 text-xs text-stone-600 flex flex-wrap gap-x-6 gap-y-1.5">
-              <span><strong class="text-amber-900">🐎 Fator Virada / Azarão:</strong> -10 a +10 pts sobre a base (teto 100).</span>
-              <span><strong class="text-amber-900">🧭 Multiesfera (Forbes):</strong> desempate favorece quem brilha em 3+ pilares.</span>
-              <span><strong class="text-amber-900">📓 Controle de Viés:</strong> selo de Registro (Completo / Médio / Parcial).</span>
-            </div>
-          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 whitespace-nowrap">
+            ${sorted.length} Pessoas
+          </span>
         </div>
       `;
 
       containerEl.innerHTML = sorted.map((p, idx) => {
         const pos = idx + 1;
-        const borderClass = p.isTemplate
-          ? 'border-dashed border-stone-300 bg-stone-50/50'
-          : pos === 1
-            ? 'border-amber-300 bg-gradient-to-br from-white to-amber-50/40'
-            : 'border-stone-200 bg-white';
+        const borderClass = pos === 1
+          ? 'border-amber-300 bg-gradient-to-br from-white to-amber-50/40'
+          : 'border-stone-200 bg-white';
 
-        const dataColor = p.dataLevel === 'Completo'
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          : p.dataLevel === 'Médio'
-            ? 'bg-amber-50 text-amber-800 border-amber-200'
-            : 'bg-stone-100 text-stone-600 border-stone-200';
-
-        const underdogColor = p.underdogBonus > 0
-          ? 'bg-amber-50 text-amber-900 border-amber-300'
-          : p.underdogBonus < 0
-            ? 'bg-rose-50 text-rose-700 border-rose-200'
-            : 'bg-stone-100 text-stone-600 border-stone-200';
+        const viradaNum = parseFloat(String(p.virada || '0'));
+        const viradaBadge = viradaNum >= 3
+          ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-300 whitespace-nowrap">🐎 Virada ${p.virada}</span>`
+          : '';
 
         const pillarBarsHtml = CIRCLE_PILLARS.map(pl => {
           const val = (p.pillars && typeof p.pillars[pl.key] === 'number') ? p.pillars[pl.key] : 0;
           const pct = Math.min(100, Math.max(0, (val / pl.max) * 100)).toFixed(0);
           return `
-            <div class="bg-stone-50/80 rounded-xl p-2.5 border border-stone-200/70">
-              <div class="flex items-center justify-between gap-1 text-[11px]">
-                <span class="font-semibold text-stone-700 truncate">${pl.icon} ${pl.label}</span>
-                <strong class="text-amber-900 shrink-0">${val}/${pl.max}</strong>
+            <div class="bg-stone-50/80 rounded-xl px-3 py-2 border border-stone-200/70">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-stone-700">${pl.icon} ${pl.label}</span>
+                <strong class="text-amber-900 whitespace-nowrap">${val}/${pl.max}</strong>
               </div>
               <div class="w-full h-1.5 bg-amber-100/80 rounded-full overflow-hidden mt-1.5">
                 <div class="h-full gold-progress-fill rounded-full" style="width: ${pct}%"></div>
@@ -2471,44 +2439,38 @@
           `;
         }).join('');
 
-        const highlightsHtml = (p.highlights || []).map(tag =>
-          `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white text-stone-600 border border-stone-200">${tag}</span>`
-        ).join('');
-
         return `
           <div class="border ${borderClass} rounded-2xl p-5 shadow-sm transition hover:shadow-md">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-stone-100">
-              <div class="flex items-start sm:items-center gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+              <div class="flex items-center gap-3.5 min-w-0">
                 ${getRankMedalBadge(pos)}
                 ${buildCircleAvatar(p)}
-                <div class="space-y-1">
+                <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="text-lg font-bold text-stone-900">${p.name}</h3>
+                    <h3 class="text-base font-bold text-stone-900">${p.name}</h3>
                     <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Tier ${p.tier}</span>
-                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${underdogColor}">🐎 ${p.underdogLabel}</span>
-                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${dataColor}">📓 Registro: ${p.dataLevel}</span>
-                    ${p.isTemplate ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200/70 text-stone-600">📌 Modelo</span>' : ''}
+                    ${viradaBadge}
                   </div>
-                  <p class="text-xs text-stone-600"><strong>${p.relation}</strong> • ${p.role}</p>
-                  <div class="flex flex-wrap gap-1.5 pt-0.5">${highlightsHtml}</div>
+                  <p class="text-xs text-stone-500 mt-0.5">${p.relation} • ${p.role}</p>
                 </div>
               </div>
 
-              <div class="flex items-center gap-3 self-start lg:self-center">
-                <div class="text-right bg-amber-50/60 border border-amber-200/80 px-4 py-2 rounded-xl">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800">Índice de Vida</span>
-                  <span class="text-2xl font-bold text-stone-900">${p.score.toFixed(1)} <span class="text-xs font-normal text-stone-400">/ 100</span></span>
+              <div class="self-start sm:self-center shrink-0">
+                <div class="text-right bg-amber-50/60 border border-amber-200/80 px-4 py-2 rounded-xl whitespace-nowrap">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-800">Nota</span>
+                  <span class="inline-flex items-baseline gap-1 whitespace-nowrap">
+                    <span class="text-2xl font-bold text-stone-900">${p.score.toFixed(1)}</span>
+                    <span class="text-xs font-normal text-stone-400">/ 100</span>
+                  </span>
                 </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 pt-4">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5 pt-4">
               ${pillarBarsHtml}
             </div>
 
-            <p class="text-xs text-stone-600 mt-3.5 pt-3 border-t border-stone-100 leading-relaxed">
-              <strong class="text-stone-800">Resumo &amp; Justificativa (Diário):</strong> ${p.summary}
-            </p>
+            <p class="text-xs text-stone-600 mt-3 pt-3 border-t border-stone-100 leading-relaxed">${p.summary}</p>
           </div>
         `;
       }).join('');
